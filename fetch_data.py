@@ -6,14 +6,9 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta
 import requests
 
-# 공공데이터포털 국토교통부 아파트매매 실거래 상세 자료 API 키 (GitHub Secrets: MOLIT_API_KEY)
 MOLIT_API_KEY = os.environ.get("MOLIT_API_KEY", "").strip()
-
-# 선택적 외부 호가 피드 JSON URL (GitHub Secrets: LISTINGS_FEED_URL)
-# 예: 미리 수집된 유효 매물 JSON URL을 연결하면 매물 TOP 5, 등록일, 부동산명을 자동 반영
 LISTINGS_FEED_URL = os.environ.get("LISTINGS_FEED_URL", "").strip()
 
-# 국토교통부 아파트매매 실거래가 상세 자료 엔드포인트
 MOLIT_ENDPOINTS = [
     "https://apis.data.go.kr/1613000/RTMSDataSvcAptTradeDev/getRTMSDataSvcAptTradeDev",
     "https://apis.data.go.kr/1613000/RTMSDataSvcAptTrade/getRTMSDataSvcAptTrade",
@@ -145,9 +140,7 @@ def get_target_months_since_june(now: datetime) -> list[str]:
 def _request_molit_month(lawd_cd: str, deal_ymd: str) -> list[dict]:
     if not MOLIT_API_KEY:
         return []
-
     encoded_key = MOLIT_API_KEY if "%" in MOLIT_API_KEY else urllib.parse.quote(MOLIT_API_KEY, safe="")
-
     for endpoint in MOLIT_ENDPOINTS:
         url = (
             f"{endpoint}?serviceKey={encoded_key}"
@@ -160,12 +153,10 @@ def _request_molit_month(lawd_cd: str, deal_ymd: str) -> list[dict]:
             text = resp.text.strip()
             if not text.startswith("<"):
                 continue
-
             root = ET.fromstring(text)
             result_code = root.findtext(".//resultCode")
             if result_code and result_code not in ("00", "000"):
                 continue
-
             items = []
             for item in root.findall(".//item"):
                 def get_tag(*names):
@@ -204,15 +195,12 @@ def _request_molit_month(lawd_cd: str, deal_ymd: str) -> list[dict]:
             return items
         except Exception as e:
             print(f"[WARN] MOLIT request error ({lawd_cd}, {deal_ymd}): {e}")
-            continue
-
     return []
 
 
 def fetch_molit_trades_since_june(target: dict, months: list[str], district_cache: dict) -> list[dict]:
     lawd_cd = target["lawd_cd"]
     all_rows = []
-
     for ymd in months:
         cache_key = (lawd_cd, ymd)
         if cache_key not in district_cache:
@@ -234,46 +222,49 @@ def fetch_molit_trades_since_june(target: dict, months: list[str], district_cach
             "floor": row["floor"],
             "note": row["note"],
         })
-
     matched.sort(key=lambda x: x["date"], reverse=True)
     return matched
 
 
-def fetch_external_listings_feed(target_id: str, cutoff_30d: str) -> list[dict]:
+def load_listings_feed_payload() -> dict:
     if not LISTINGS_FEED_URL:
-        return []
+        return {}
     try:
         resp = requests.get(LISTINGS_FEED_URL, timeout=15)
         resp.raise_for_status()
-        payload = resp.json()
-        raw_list = payload.get(target_id, []) if isinstance(payload, dict) else []
-        filtered = []
-        for entry in raw_list:
-            reg_date = str(entry.get("reg_date", ""))
-            if reg_date and reg_date < cutoff_30d:
-                continue
-            p_num = parse_price_to_billion(entry.get("price_num") or entry.get("price"))
-            if p_num is None:
-                continue
-            filtered.append({
-                "price": str(entry.get("price") or f"{p_num:.2f}억"),
-                "price_num": p_num,
-                "dong": str(entry.get("dong", "-")),
-                "floor": str(entry.get("floor", "-")),
-                "area": str(entry.get("area", "-")),
-                "dir": str(entry.get("dir", "-")),
-                "desc": str(entry.get("desc", "-")),
-                "reg_date": reg_date or "-",
-                "realtor": str(entry.get("realtor", "-")),
-            })
-        filtered.sort(key=lambda x: x["price_num"])
-        top5 = filtered[:5]
-        for idx, item in enumerate(top5, start=1):
-            item["rank"] = idx
-        return top5
+        data = resp.json()
+        return data if isinstance(data, dict) else {}
     except Exception as e:
-        print(f"[WARN] External listings feed error ({target_id}): {e}")
-        return []
+        print(f"[WARN] External listings feed load error: {e}")
+        return {}
+
+
+def fetch_external_listings_feed(payload: dict, target_id: str, cutoff_30d: str) -> list[dict]:
+    raw_list = payload.get(target_id, []) if isinstance(payload, dict) else []
+    filtered = []
+    for entry in raw_list:
+        reg_date = str(entry.get("reg_date", ""))
+        if reg_date and reg_date < cutoff_30d:
+            continue
+        p_num = parse_price_to_billion(entry.get("price_num") or entry.get("price"))
+        if p_num is None:
+            continue
+        filtered.append({
+            "price": str(entry.get("price") or f"{p_num:.2f}억"),
+            "price_num": p_num,
+            "dong": str(entry.get("dong", "-")),
+            "floor": str(entry.get("floor", "-")),
+            "area": str(entry.get("area", "-")),
+            "dir": str(entry.get("dir", "-")),
+            "desc": str(entry.get("desc", "-")),
+            "reg_date": reg_date or "-",
+            "realtor": str(entry.get("realtor", "-")),
+        })
+    filtered.sort(key=lambda x: x["price_num"])
+    top5 = filtered[:5]
+    for idx, item in enumerate(top5, start=1):
+        item["rank"] = idx
+    return top5
 
 
 def main():
@@ -290,10 +281,11 @@ def main():
 
     months = get_target_months_since_june(now)
     district_cache = {}
+    feed_payload = load_listings_feed_payload()
 
     for target in TARGETS:
         all_trades = fetch_molit_trades_since_june(target, months, district_cache)
-        top5 = fetch_external_listings_feed(target["id"], cutoff_30d)
+        top5 = fetch_external_listings_feed(feed_payload, target["id"], cutoff_30d)
 
         comp = next((c for c in db["complexes"] if c["id"] == target["id"]), None)
         if not comp:
