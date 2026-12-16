@@ -3,15 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>관심 단지 주간 최저가 & 실거래가 트래커</title>
+  <title>관심 단지 공급 30평대 매매 트래커</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
     :root {
       --bg: #f8fafc;
       --card: #ffffff;
       --primary: #2563eb;
-      --primary-light: #eff6ff;
-      --secondary: #ef4444;
       --text: #1e293b;
       --muted: #64748b;
       --border: #e2e8f0;
@@ -50,43 +48,11 @@
     .card-title { font-size: 0.84rem; color: var(--muted); margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
     .card-value { font-size: 1.45rem; font-weight: 700; }
     .card-sub { font-size: 0.8rem; color: var(--muted); margin-top: 6px; }
-    .price-up { color: #ef4444; }
-    .price-down { color: #2563eb; }
-
-    .clickable-card { cursor: pointer; transition: border-color 0.2s, box-shadow 0.2s; position: relative; }
-    .clickable-card:hover { border-color: var(--primary); box-shadow: 0 2px 8px rgba(37,99,235,0.08); }
-    .expand-hint { font-size: 0.76rem; color: var(--primary); background: var(--primary-light); padding: 2px 8px; border-radius: 12px; font-weight: 600; }
-
-    .trade-drawer {
-      display: none;
-      background: var(--card);
-      border: 1px solid var(--primary);
-      border-radius: 12px;
-      padding: 18px;
-      margin-bottom: 20px;
-      box-shadow: 0 4px 12px rgba(37,99,235,0.08);
-      animation: fadeIn 0.2s ease-out;
-    }
-    .trade-drawer.open { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
-    .drawer-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .drawer-header h3 { font-size: 1rem; color: var(--text); }
-    .close-btn { background: #f1f5f9; border: none; padding: 5px 10px; border-radius: 6px; font-size: 0.8rem; cursor: pointer; color: var(--muted); font-weight: 600; }
 
     .chart-box { margin-bottom: 20px; }
     .chart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px; }
     .chart-header h2 { font-size: 1.05rem; }
-    .chart-nav { display: flex; align-items: center; gap: 8px; }
-    .nav-btn {
-      background: #f1f5f9; border: 1px solid var(--border); padding: 6px 12px;
-      border-radius: 6px; font-size: 0.82rem; font-weight: 600; cursor: pointer; color: var(--text);
-    }
-    .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-    .nav-btn:hover:not(:disabled) { background: #e2e8f0; }
-    .range-label { font-size: 0.85rem; font-weight: 600; color: var(--primary); min-width: 110px; text-align: center; }
-    .canvas-wrapper { position: relative; height: 340px; width: 100%; touch-action: pan-y; cursor: grab; }
-    .canvas-wrapper:active { cursor: grabbing; }
-    .swipe-tip { font-size: 0.76rem; color: var(--muted); text-align: right; margin-top: 6px; }
+    .canvas-wrapper { position: relative; height: 300px; width: 100%; }
 
     .table-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px; }
     .table-header h2 { font-size: 1.05rem; }
@@ -95,14 +61,12 @@
     th, td { padding: 12px 10px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
     th { background: #f1f5f9; color: var(--muted); font-weight: 600; }
     tr:hover { background: #f8fafc; }
-    .desc-cell { white-space: normal; min-width: 160px; }
     .rank-badge {
       display: inline-block; width: 22px; height: 22px; line-height: 22px;
       text-align: center; border-radius: 50%; background: #e2e8f0; font-weight: 700; font-size: 0.78rem;
     }
     .rank-1 { background: #fef08a; color: #854d0e; }
     .price-bold { font-weight: 700; color: var(--primary); }
-    .realtor-tag { display: inline-block; background: #f1f5f9; color: #334155; padding: 2px 7px; border-radius: 4px; font-size: 0.8rem; font-weight: 500; }
     .color-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
     .empty-notice { text-align: center; color: var(--muted); padding: 28px 12px; }
   </style>
@@ -110,75 +74,45 @@
 <body>
   <div class="container">
     <header>
-      <h1>관심 아파트 주간 최저가 & 실거래가 트래커</h1>
-      <div class="update-badge" id="lastUpdated">업데이트 대기 중</div>
+      <h1>관심 아파트 공급 30평대 매매 트래커</h1>
+      <div class="update-badge" id="lastUpdated">데이터 대기 중</div>
     </header>
 
     <div class="tabs" id="complexTabs"></div>
 
     <div class="summary-grid" id="singleSummaryGrid">
       <div class="card">
-        <div class="card-title">최근 1개월 최저 호가 (1위)</div>
-        <div class="card-value" id="currentMinPrice">-</div>
-        <div class="card-sub" id="weeklyDiff">전주 대비 -</div>
-      </div>
-      <div class="card clickable-card" id="tradeSummaryCard" title="클릭하면 전체 실거래가 이력이 펼쳐집니다">
-        <div class="card-title">
-          <span>최근 실거래가</span>
-          <span class="expand-hint" id="tradeToggleHint">전체보기 ▼</span>
-        </div>
-        <div class="card-value" id="recentTradePrice">-</div>
-        <div class="card-sub" id="recentTradeDate">거래일: -</div>
+        <div class="card-title">수집된 매매(공급 30평대) 건수</div>
+        <div class="card-value" id="listingCount">-</div>
+        <div class="card-sub" id="complexCodeSub">단지 번호: -</div>
       </div>
       <div class="card">
-        <div class="card-title">최저 호가 - 실거래가 괴리</div>
-        <div class="card-value" id="priceGap">-</div>
-        <div class="card-sub">호가 기준 차이</div>
+        <div class="card-title">최저 호가</div>
+        <div class="card-value" id="minAskVal">-</div>
+        <div class="card-sub">공급 30평대(40평대 제외)</div>
+      </div>
+      <div class="card">
+        <div class="card-title">최고 호가</div>
+        <div class="card-value" id="maxAskVal">-</div>
+        <div class="card-sub">공급 30평대(40평대 제외)</div>
       </div>
     </div>
 
     <div class="summary-grid" id="compareSummaryGrid" style="display: none;"></div>
 
-    <div class="trade-drawer" id="tradeDrawer">
-      <div class="drawer-header">
-        <h3 id="drawerTitle">전체 실거래가 이력 (2026년 6월 ~ 현재)</h3>
-        <button class="close-btn" id="closeDrawerBtn">닫기 ✕</button>
-      </div>
-      <div style="overflow-x: auto;">
-        <table>
-          <thead>
-            <tr>
-              <th>계약일</th>
-              <th>실거래가</th>
-              <th>전용면적</th>
-              <th>층</th>
-              <th>비고</th>
-            </tr>
-          </thead>
-          <tbody id="allTradesBody"></tbody>
-        </table>
-      </div>
-    </div>
-
     <div class="card chart-box">
       <div class="chart-header">
-        <h2 id="chartTitle">주간 최저 호가 및 실거래가 추이 (단위: 억원)</h2>
-        <div class="chart-nav">
-          <button class="nav-btn" id="prevRangeBtn">◀ 이전 월</button>
-          <span class="range-label" id="chartRangeLabel">-</span>
-          <button class="nav-btn" id="nextRangeBtn">이후 월 ▶</button>
-        </div>
+        <h2 id="chartTitle">단지별 공급 30평대 호가 비교 (단위: 억원)</h2>
       </div>
-      <div class="canvas-wrapper" id="chartSwipeArea">
+      <div class="canvas-wrapper">
         <canvas id="trendChart"></canvas>
       </div>
-      <div class="swipe-tip">※ 그래프를 좌우로 드래그(스와이프)하거나 상단 버튼으로 3개월씩 이전/이후 월 이동 가능</div>
     </div>
 
     <div class="card">
       <div class="table-header">
-        <h2 id="tableTitle">최근 1개월 기준 최저가 매물 TOP 5 (현재 유효 매물)</h2>
-        <span class="period-badge" id="listingWindowBadge">조회 범위: 최근 30일 이내 등록/유지 매물</span>
+        <h2 id="tableTitle">공급 30평대 매매 매물 목록</h2>
+        <span class="period-badge">대상: 방배 현대1·2차 / 서리풀 e편한 / 방배롯데캐슬아르떼 / 잠실 트리지움·레이크팰리스</span>
       </div>
       <div style="overflow-x: auto;">
         <table id="mainTable">
@@ -190,29 +124,119 @@
   </div>
 
   <script>
-    const COMPARE_PALETTE = ["#2563eb", "#16a34a", "#d97706", "#9333ea", "#e11d48"];
+    const PALETTE = ["#2563eb", "#16a34a", "#d97706", "#9333ea", "#e11d48", "#0891b2"];
+    const ORDERED_QUERIES = [
+      "방배현대홈타운1차",
+      "방배현대홈타운2차",
+      "서리풀e편한세상",
+      "방배롯데캐슬아르떼",
+      "잠실트리지움",
+      "잠실레이크팰리스"
+    ];
 
-    let appData = null;
+    let groupedComplexes = [];
     let chartInstance = null;
     let viewMode = "single";
     let currentComplex = null;
-    let compareDates = [];
-    let windowEndIdx = 0;
-    const WINDOW_SIZE = 12;
 
-    function initApp(data) {
-      appData = data || { updated_at: "데이터 없음", complexes: [] };
-      document.getElementById("lastUpdated").textContent =
-        appData.updated_at ? `기준일: ${appData.updated_at} 업데이트` : "기준일: 미수집";
+    function isExcluded40s(item) {
+      const sp = Number(item.supply_py || 0);
+      const ex = Number(item.exclusive_py || 0);
+      return (sp >= 40 && sp < 50) || (ex >= 40 && ex < 50);
+    }
+
+    function isValidSupply30s(item) {
+      if (isExcluded40s(item)) return false;
+      const sp = Number(item.supply_py || 0);
+      return sp >= 30 && sp < 40;
+    }
+
+    function parsePriceToBillion(val) {
+      if (val === null || val === undefined || val === "") return null;
+      if (typeof val === "number") {
+        return val > 1000000 ? val / 100000000 : val;
+      }
+      const s = String(val).trim();
+      const eokMatch = s.match(/(\d+)\s*억\s*([\d,]+)?/);
+      if (eokMatch) {
+        const eok = parseInt(eokMatch[1], 10);
+        const man = eokMatch[2] ? parseInt(eokMatch[2].replace(/,/g, ""), 10) : 0;
+        return eok + man / 10000;
+      }
+      const num = parseFloat(s.replace(/,/g, ""));
+      if (!Number.isNaN(num)) {
+        return num > 1000000 ? num / 100000000 : num;
+      }
+      return null;
+    }
+
+    function formatBillion(b) {
+      if (b === null || b === undefined || Number.isNaN(b)) return "-";
+      return `${Number(b).toFixed(2)}억`;
+    }
+
+    function normalizeRawListings(rawList) {
+      const map = new Map();
+      ORDERED_QUERIES.forEach((q, i) => {
+        map.set(q, {
+          key: q,
+          name: q,
+          complexNumber: null,
+          color: PALETTE[i % PALETTE.length],
+          items: []
+        });
+      });
+
+      (Array.isArray(rawList) ? rawList : [])
+        .filter(isValidSupply30s)
+        .forEach(item => {
+          const q = item.query || item.complexName || "기타";
+          if (!map.has(q)) {
+            map.set(q, {
+              key: q,
+              name: item.complexName || q,
+              complexNumber: item.complexNumber || null,
+              color: PALETTE[map.size % PALETTE.length],
+              items: []
+            });
+          }
+          const entry = map.get(q);
+          if (item.complexName) entry.name = item.complexName;
+          if (item.complexNumber) entry.complexNumber = item.complexNumber;
+          entry.items.push(item);
+        });
+
+      return Array.from(map.values()).map(c => {
+        const sorted = [...c.items].sort((a, b) => {
+          const pa = parsePriceToBillion(a.price);
+          const pb = parsePriceToBillion(b.price);
+          if (pa === null && pb === null) return 0;
+          if (pa === null) return 1;
+          if (pb === null) return -1;
+          return pa - pb;
+        });
+        const prices = sorted.map(x => parsePriceToBillion(x.price)).filter(v => v !== null);
+        return {
+          ...c,
+          items: sorted,
+          minPrice: prices.length ? Math.min(...prices) : null,
+          maxPrice: prices.length ? Math.max(...prices) : null
+        };
+      });
+    }
+
+    function initApp(rawList) {
+      groupedComplexes = normalizeRawListings(rawList);
+      const totalItems = groupedComplexes.reduce((acc, c) => acc + c.items.length, 0);
+      document.getElementById("lastUpdated").textContent = `공급 30평대 매매 총 ${totalItems}건`;
 
       const tabsEl = document.getElementById("complexTabs");
       tabsEl.innerHTML = "";
 
-      const complexes = appData.complexes || [];
-      complexes.forEach((comp, idx) => {
+      groupedComplexes.forEach((comp, idx) => {
         const btn = document.createElement("button");
         btn.className = `tab-btn ${idx === 0 ? "active" : ""}`;
-        btn.textContent = comp.name;
+        btn.textContent = `${comp.name} (${comp.items.length})`;
         btn.onclick = () => {
           document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
           btn.classList.add("active");
@@ -223,7 +247,7 @@
 
       const compareBtn = document.createElement("button");
       compareBtn.className = "tab-btn compare-tab";
-      compareBtn.textContent = "📊 종합비교 (34평)";
+      compareBtn.textContent = "📊 단지 종합비교";
       compareBtn.onclick = () => {
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
         compareBtn.classList.add("active");
@@ -231,33 +255,9 @@
       };
       tabsEl.appendChild(compareBtn);
 
-      document.getElementById("tradeSummaryCard").onclick = () => {
-        const drawer = document.getElementById("tradeDrawer");
-        const isOpen = drawer.classList.toggle("open");
-        document.getElementById("tradeToggleHint").textContent = isOpen ? "접기 ▲" : "전체보기 ▼";
-      };
-      document.getElementById("closeDrawerBtn").onclick = () => {
-        document.getElementById("tradeDrawer").classList.remove("open");
-        document.getElementById("tradeToggleHint").textContent = "전체보기 ▼";
-      };
-
-      document.getElementById("prevRangeBtn").onclick = () => shiftChartWindow(-4);
-      document.getElementById("nextRangeBtn").onclick = () => shiftChartWindow(4);
-      setupChartSwipe();
-
-      if (complexes.length > 0) {
-        selectComplex(complexes[0]);
-      } else {
-        document.getElementById("listingsHead").innerHTML = "";
-        document.getElementById("listingsBody").innerHTML =
-          `<tr><td class="empty-notice" colspan="8">아직 수집된 data.json 데이터가 없습니다. GitHub Actions 워크플로우를 실행해 주세요.</td></tr>`;
+      if (groupedComplexes.length > 0) {
+        selectComplex(groupedComplexes[0]);
       }
-    }
-
-    function get34Complexes() {
-      return (appData.complexes || []).filter(c =>
-        c.is_34 === true || c.id.includes("_34") || c.id.includes("_30")
-      );
     }
 
     function selectComplex(comp) {
@@ -266,396 +266,164 @@
 
       document.getElementById("singleSummaryGrid").style.display = "grid";
       document.getElementById("compareSummaryGrid").style.display = "none";
-      document.getElementById("chartTitle").textContent = "주간 최저 호가 및 실거래가 추이 (단위: 억원)";
-      document.getElementById("tableTitle").textContent = "최근 1개월 기준 최저가 매물 TOP 5 (현재 유효 매물)";
-      document.getElementById("listingWindowBadge").textContent = "조회 범위: 최근 30일 이내 등록/유지 매물";
+      document.getElementById("chartTitle").textContent = `${comp.name} 공급 30평대 매물 호가 분포 (단위: 억원)`;
+      document.getElementById("tableTitle").textContent = `${comp.name} · 공급 30평대 매매 매물 (${comp.items.length}건)`;
 
-      windowEndIdx = Math.max(0, (comp.history || []).length - 1);
-      renderComplexSummaryAndTable(comp);
-      renderChartWindow();
+      document.getElementById("listingCount").textContent = `${comp.items.length}건`;
+      document.getElementById("complexCodeSub").textContent = `단지 번호: ${comp.complexNumber || "-"}`;
+      document.getElementById("minAskVal").textContent = formatBillion(comp.minPrice);
+      document.getElementById("maxAskVal").textContent = formatBillion(comp.maxPrice);
+
+      document.getElementById("listingsHead").innerHTML = `
+        <tr>
+          <th>순번</th>
+          <th>호가</th>
+          <th>동</th>
+          <th>층 / 향</th>
+          <th>공급면적</th>
+          <th>전용면적</th>
+          <th>매물번호</th>
+        </tr>
+      `;
+
+      const tbody = document.getElementById("listingsBody");
+      tbody.innerHTML = "";
+
+      if (comp.items.length === 0) {
+        tbody.innerHTML = `<tr><td class="empty-notice" colspan="7">해당 단지의 공급 30평대 매매 매물이 없습니다.</td></tr>`;
+      } else {
+        comp.items.forEach((it, idx) => {
+          const supplyText = it.supply_py ? `${it.supply_py}평 (${it.supply_sqm || "-"}㎡)` : `${it.supply_sqm || "-"}㎡`;
+          const exclText = it.exclusive_py ? `${it.exclusive_py}평 (${it.exclusive_sqm || "-"}㎡)` : `${it.exclusive_sqm || "-"}㎡`;
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td><span class="rank-badge ${idx === 0 ? "rank-1" : ""}">${idx + 1}</span></td>
+            <td class="price-bold">${it.price || "-"}</td>
+            <td>${it.dongName ? `${it.dongName}동` : "-"}</td>
+            <td>${it.floor_dir || "-"}</td>
+            <td>${supplyText}</td>
+            <td>${exclText}</td>
+            <td>${it.articleNumber || "-"}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      renderChart();
     }
 
     function selectCompareMode() {
       viewMode = "compare";
-      document.getElementById("tradeDrawer").classList.remove("open");
-      document.getElementById("tradeToggleHint").textContent = "전체보기 ▼";
-
       document.getElementById("singleSummaryGrid").style.display = "none";
       document.getElementById("compareSummaryGrid").style.display = "grid";
-      document.getElementById("chartTitle").textContent = "아파트별 34평 실거래가(점) & 현시점 최저 매물가(점선) 종합비교";
-      document.getElementById("tableTitle").textContent = "단지별 34평 현시점 최저 매물가 & 최근 실거래가 비교";
-      document.getElementById("listingWindowBadge").textContent = "대상: 방배 현대1·2차 / 서리풀 e편한 / 잠실 트리지움·레이크팰리스 (34평)";
+      document.getElementById("chartTitle").textContent = "단지별 공급 30평대 최저/최고 호가 비교 (단위: 억원)";
+      document.getElementById("tableTitle").textContent = "대상 단지 공급 30평대 매매 요약 비교";
 
-      const comps34 = get34Complexes();
-      const dateSet = new Set();
-      comps34.forEach(c => (c.history || []).forEach(h => dateSet.add(h.date)));
-      compareDates = Array.from(dateSet).sort((a, b) => a.localeCompare(b));
-      windowEndIdx = Math.max(0, compareDates.length - 1);
-
-      renderCompareSummaryAndTable(comps34);
-      renderChartWindow();
-    }
-
-    function shiftChartWindow(step) {
-      const total = viewMode === "single"
-        ? ((currentComplex && currentComplex.history) ? currentComplex.history.length : 0)
-        : compareDates.length;
-      if (total === 0) return;
-      const minEnd = Math.min(WINDOW_SIZE - 1, total - 1);
-      windowEndIdx = Math.max(minEnd, Math.min(total - 1, windowEndIdx + step));
-      renderChartWindow();
-    }
-
-    function setupChartSwipe() {
-      const area = document.getElementById("chartSwipeArea");
-      let startX = null;
-      area.addEventListener("pointerdown", (e) => { startX = e.clientX; });
-      area.addEventListener("pointerup", (e) => {
-        if (startX === null) return;
-        const dx = e.clientX - startX;
-        if (Math.abs(dx) > 35) shiftChartWindow(dx > 0 ? -4 : 4);
-        startX = null;
-      });
-    }
-
-    function parseKoreanPriceToBillion(str) {
-      if (!str) return null;
-      const match = String(str).match(/(\d+)억\s*([\d,]+)?/);
-      if (!match) return null;
-      const eok = parseInt(match[1], 10);
-      const man = match[2] ? parseInt(match[2].replace(/,/g, ""), 10) : 0;
-      return eok + man / 10000;
-    }
-
-    function renderComplexSummaryAndTable(comp) {
-      const hist = comp.history || [];
-      const latest = hist.length > 0 ? hist[hist.length - 1] : null;
-      const prev = hist.length > 1 ? hist[hist.length - 2] : null;
-
-      if (latest && latest.min_ask !== null && latest.min_ask !== undefined) {
-        document.getElementById("currentMinPrice").textContent = `${Number(latest.min_ask).toFixed(2)}억`;
-      } else {
-        document.getElementById("currentMinPrice").textContent = "수집 대기";
-      }
-
-      if (prev && latest && prev.min_ask !== null && latest.min_ask !== null) {
-        const diff = (latest.min_ask - prev.min_ask).toFixed(2);
-        const diffEl = document.getElementById("weeklyDiff");
-        if (diff > 0) diffEl.innerHTML = `전주 대비 <span class="price-up">▲ ${diff}억</span>`;
-        else if (diff < 0) diffEl.innerHTML = `전주 대비 <span class="price-down">▼ ${Math.abs(diff)}억</span>`;
-        else diffEl.textContent = "전주 대비 보합 (0.00억)";
-      } else {
-        document.getElementById("weeklyDiff").textContent = "전주 비교 데이터 없음";
-      }
-
-      const trades = comp.all_trades || [];
-      const allTradesBody = document.getElementById("allTradesBody");
-      allTradesBody.innerHTML = "";
-      document.getElementById("drawerTitle").textContent = `${comp.name} 전체 실거래가 이력 (총 ${trades.length}건)`;
-
-      if (trades.length > 0) {
-        document.getElementById("recentTradePrice").textContent = trades[0].price;
-        document.getElementById("recentTradeDate").textContent = `거래일: ${trades[0].date} (클릭하여 전체 ${trades.length}건 보기)`;
-        const recentNumeric = parseKoreanPriceToBillion(trades[0].price);
-        if (recentNumeric !== null && latest && latest.min_ask !== null) {
-          const gap = (latest.min_ask - recentNumeric).toFixed(2);
-          document.getElementById("priceGap").textContent = `${gap > 0 ? "+" : ""}${gap}억`;
-        } else {
-          document.getElementById("priceGap").textContent = "-";
-        }
-        trades.forEach(t => {
-          const tr = document.createElement("tr");
-          tr.innerHTML = `
-            <td>${t.date}</td>
-            <td class="price-bold">${t.price}</td>
-            <td>${t.area}</td>
-            <td>${t.floor}</td>
-            <td>${t.note || "중개거래"}</td>
-          `;
-          allTradesBody.appendChild(tr);
-        });
-      } else {
-        document.getElementById("recentTradePrice").textContent = "데이터 없음";
-        document.getElementById("recentTradeDate").textContent = "-";
-        document.getElementById("priceGap").textContent = "-";
-        allTradesBody.innerHTML = `<tr><td class="empty-notice" colspan="5">2026년 6월 이후 실거래 내역이 없습니다.</td></tr>`;
-      }
-
-      document.getElementById("listingsHead").innerHTML = `
-        <tr>
-          <th>순위</th>
-          <th>호가</th>
-          <th>동 / 층</th>
-          <th>면적(공급/전용)</th>
-          <th>방향</th>
-          <th>매물 특징</th>
-          <th>등록일</th>
-          <th>등록 부동산</th>
-        </tr>
-      `;
-
-      const tbody = document.getElementById("listingsBody");
-      tbody.innerHTML = "";
-      const list = comp.active_month_top5 || [];
-      if (list.length === 0) {
-        tbody.innerHTML = `<tr><td class="empty-notice" colspan="8">최근 1개월 내 수집된 유효 매물이 없습니다. (호가는 네이버 부동산 직접 수집 또는 외부 피드 연동 필요)</td></tr>`;
-        return;
-      }
-      list.forEach(item => {
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td><span class="rank-badge ${item.rank === 1 ? "rank-1" : ""}">${item.rank}</span></td>
-          <td class="price-bold">${item.price}</td>
-          <td>${item.dong} ${item.floor}</td>
-          <td>${item.area}</td>
-          <td>${item.dir}</td>
-          <td class="desc-cell">${item.desc}</td>
-          <td>${item.reg_date || "-"}</td>
-          <td><span class="realtor-tag">${item.realtor || "-"}</span></td>
-        `;
-        tbody.appendChild(tr);
-      });
-    }
-
-    function renderCompareSummaryAndTable(comps34) {
-      const compareGrid = document.getElementById("compareSummaryGrid");
-      compareGrid.innerHTML = "";
-
-      comps34.forEach((comp, idx) => {
-        const color = comp.color || COMPARE_PALETTE[idx % COMPARE_PALETTE.length];
-        const minItem = (comp.active_month_top5 && comp.active_month_top5[0]) || null;
-        const latestHist = (comp.history && comp.history.length > 0) ? comp.history[comp.history.length - 1] : null;
-        const minPriceText = minItem
-          ? minItem.price
-          : (latestHist && latestHist.min_ask !== null ? `${Number(latestHist.min_ask).toFixed(2)}억` : "수집 대기");
-        const recentTrade = (comp.all_trades && comp.all_trades[0]) || null;
-
+      const grid = document.getElementById("compareSummaryGrid");
+      grid.innerHTML = "";
+      groupedComplexes.forEach(c => {
         const card = document.createElement("div");
         card.className = "card";
-        card.style.borderTop = `4px solid ${color}`;
+        card.style.borderTop = `4px solid ${c.color}`;
         card.innerHTML = `
           <div class="card-title">
-            <span><span class="color-dot" style="background:${color};"></span>${comp.short_name || comp.name}</span>
+            <span><span class="color-dot" style="background:${c.color};"></span>${c.name}</span>
+            <span>${c.items.length}건</span>
           </div>
-          <div class="card-value" style="color:${color};">${minPriceText}</div>
-          <div class="card-sub">현시점 최저 매물가${recentTrade ? ` · 최근실거래 ${recentTrade.price}` : ""}</div>
+          <div class="card-value" style="color:${c.color};">${formatBillion(c.minPrice)}</div>
+          <div class="card-sub">최저 호가 기준 (최고 ${formatBillion(c.maxPrice)})</div>
         `;
-        compareGrid.appendChild(card);
+        grid.appendChild(card);
       });
 
       document.getElementById("listingsHead").innerHTML = `
         <tr>
-          <th>단지명 (34평)</th>
-          <th>현시점 최저 매물가</th>
-          <th>동 / 층</th>
-          <th>매물 특징</th>
-          <th>등록일 / 부동산</th>
-          <th>최근 실거래가 (계약일)</th>
-          <th>호가-실거래 차이</th>
+          <th>단지명</th>
+          <th>매물 수</th>
+          <th>최저 호가</th>
+          <th>최고 호가</th>
+          <th>대표 최저 매물(동/면적/번호)</th>
         </tr>
       `;
 
       const tbody = document.getElementById("listingsBody");
       tbody.innerHTML = "";
-
-      comps34.forEach((comp, idx) => {
-        const color = comp.color || COMPARE_PALETTE[idx % COMPARE_PALETTE.length];
-        const minItem = (comp.active_month_top5 && comp.active_month_top5[0]) || null;
-        const latestHist = (comp.history && comp.history.length > 0) ? comp.history[comp.history.length - 1] : null;
-        const minNumeric = minItem
-          ? parseKoreanPriceToBillion(minItem.price)
-          : (latestHist && latestHist.min_ask !== null ? latestHist.min_ask : null);
-        const minPriceText = minItem
-          ? minItem.price
-          : (minNumeric !== null ? `${Number(minNumeric).toFixed(2)}억` : "수집 대기");
-
-        const recentTrade = (comp.all_trades && comp.all_trades[0]) || null;
-        const tradeNumeric = recentTrade ? parseKoreanPriceToBillion(recentTrade.price) : null;
-        const gapText = (minNumeric !== null && tradeNumeric !== null)
-          ? `${(minNumeric - tradeNumeric) > 0 ? "+" : ""}${(minNumeric - tradeNumeric).toFixed(2)}억`
+      groupedComplexes.forEach(c => {
+        const top = c.items[0];
+        const repText = top
+          ? `${top.dongName ? top.dongName + "동 " : ""}${top.supply_py || "-"}평 (#${top.articleNumber || "-"})`
           : "-";
-
         const tr = document.createElement("tr");
         tr.innerHTML = `
-          <td style="font-weight:700;"><span class="color-dot" style="background:${color};"></span>${comp.short_name || comp.name}</td>
-          <td class="price-bold" style="color:${color};">${minPriceText}</td>
-          <td>${minItem ? `${minItem.dong} ${minItem.floor}` : "-"}</td>
-          <td class="desc-cell">${minItem ? minItem.desc : "-"}</td>
-          <td>${minItem ? `${minItem.reg_date} · <span class="realtor-tag">${minItem.realtor}</span>` : "-"}</td>
-          <td>${recentTrade ? `<strong>${recentTrade.price}</strong> (${recentTrade.date})` : "-"}</td>
-          <td>${gapText}</td>
+          <td style="font-weight:700;"><span class="color-dot" style="background:${c.color};"></span>${c.name}</td>
+          <td>${c.items.length}건</td>
+          <td class="price-bold" style="color:${c.color};">${formatBillion(c.minPrice)}</td>
+          <td>${formatBillion(c.maxPrice)}</td>
+          <td>${repText}</td>
         `;
         tbody.appendChild(tr);
       });
+
+      renderChart();
     }
 
-    function renderChartWindow() {
+    function renderChart() {
       const ctx = document.getElementById("trendChart").getContext("2d");
       if (chartInstance) chartInstance.destroy();
 
-      if (viewMode === "single") {
-        if (!currentComplex) return;
-        const hist = currentComplex.history || [];
-        const total = hist.length;
-        const startIdx = Math.max(0, windowEndIdx - WINDOW_SIZE + 1);
-        const slice = hist.slice(startIdx, windowEndIdx + 1);
-
-        document.getElementById("chartRangeLabel").textContent =
-          slice.length > 0 ? `${slice[0].date} ~ ${slice[slice.length - 1].date}` : "-";
-        document.getElementById("prevRangeBtn").disabled = startIdx <= 0;
-        document.getElementById("nextRangeBtn").disabled = windowEndIdx >= total - 1;
-
+      if (viewMode === "single" && currentComplex) {
+        const labels = currentComplex.items.map((it, i) => `#${i + 1} ${it.dongName ? it.dongName + "동" : ""}`);
+        const values = currentComplex.items.map(it => parsePriceToBillion(it.price));
         chartInstance = new Chart(ctx, {
-          type: "line",
+          type: "bar",
           data: {
-            labels: slice.map(h => h.date),
+            labels,
+            datasets: [{
+              label: `${currentComplex.name} 호가 (억원)`,
+              data: values,
+              backgroundColor: currentComplex.color,
+              borderRadius: 6
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: { y: { title: { display: true, text: "가격 (억원)" } } }
+          }
+        });
+      } else {
+        chartInstance = new Chart(ctx, {
+          type: "bar",
+          data: {
+            labels: groupedComplexes.map(c => c.name),
             datasets: [
               {
-                label: "주간 최저 호가 (1위)",
-                data: slice.map(h => h.min_ask),
-                borderColor: "#2563eb",
-                backgroundColor: "rgba(37, 99, 235, 0.1)",
-                borderWidth: 2.5,
-                tension: 0.2,
-                fill: true,
-                pointRadius: 4
+                label: "최저 호가 (억원)",
+                data: groupedComplexes.map(c => c.minPrice),
+                backgroundColor: "#2563eb",
+                borderRadius: 6
               },
               {
-                label: "실거래가 (거래 발생 주차)",
-                data: slice.map(h => h.trade_price),
-                borderColor: "#ef4444",
-                backgroundColor: "#ef4444",
-                pointStyle: "rectRot",
-                pointRadius: 7,
-                pointHoverRadius: 9,
-                showLine: false
+                label: "최고 호가 (억원)",
+                data: groupedComplexes.map(c => c.maxPrice),
+                backgroundColor: "#93c5fd",
+                borderRadius: 6
               }
             ]
           },
           options: {
             responsive: true,
             maintainAspectRatio: false,
-            plugins: {
-              tooltip: {
-                callbacks: {
-                  afterLabel: function(context) {
-                    const idx = context.dataIndex;
-                    if (context.datasetIndex === 1 && slice[idx] && slice[idx].trade_date) {
-                      return `실거래 계약일: ${slice[idx].trade_date}`;
-                    }
-                    return "";
-                  }
-                }
-              }
-            },
-            scales: {
-              y: { title: { display: true, text: "가격 (억원)" } }
-            }
-          }
-        });
-      } else {
-        const comps34 = get34Complexes();
-        const total = compareDates.length;
-        const startIdx = Math.max(0, windowEndIdx - WINDOW_SIZE + 1);
-        const dateSlice = compareDates.slice(startIdx, windowEndIdx + 1);
-
-        document.getElementById("chartRangeLabel").textContent =
-          dateSlice.length > 0 ? `${dateSlice[0]} ~ ${dateSlice[dateSlice.length - 1]}` : "-";
-        document.getElementById("prevRangeBtn").disabled = startIdx <= 0;
-        document.getElementById("nextRangeBtn").disabled = windowEndIdx >= total - 1;
-
-        const datasets = [];
-
-        comps34.forEach((comp, idx) => {
-          const color = comp.color || COMPARE_PALETTE[idx % COMPARE_PALETTE.length];
-          const labelBase = comp.short_name || comp.name;
-          const histMap = {};
-          (comp.history || []).forEach(h => { histMap[h.date] = h; });
-
-          const tradePoints = dateSlice.map(d => (histMap[d] ? histMap[d].trade_price : null));
-          const tradeDates = dateSlice.map(d => (histMap[d] ? histMap[d].trade_date : null));
-
-          datasets.push({
-            label: `${labelBase} 실거래`,
-            data: tradePoints,
-            tradeDates: tradeDates,
-            isMinLine: false,
-            borderColor: color,
-            backgroundColor: color,
-            pointStyle: "circle",
-            pointRadius: 6.5,
-            pointHoverRadius: 9,
-            showLine: false
-          });
-
-          const minItem = (comp.active_month_top5 && comp.active_month_top5[0]) || null;
-          const latestHist = (comp.history && comp.history.length > 0) ? comp.history[comp.history.length - 1] : null;
-          const currentMinVal = minItem
-            ? parseKoreanPriceToBillion(minItem.price)
-            : (latestHist ? latestHist.min_ask : null);
-
-          if (currentMinVal !== null && currentMinVal !== undefined) {
-            datasets.push({
-              label: `${labelBase} 현최저매물 (${Number(currentMinVal).toFixed(2)}억)`,
-              data: dateSlice.map(() => Number(currentMinVal)),
-              isMinLine: true,
-              borderColor: color,
-              backgroundColor: color,
-              borderWidth: 1.8,
-              borderDash: [6, 4],
-              pointRadius: 0,
-              pointHoverRadius: 4,
-              fill: false,
-              tension: 0
-            });
-          }
-        });
-
-        chartInstance = new Chart(ctx, {
-          type: "line",
-          data: {
-            labels: dateSlice,
-            datasets: datasets
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            interaction: { mode: "nearest", intersect: true },
-            plugins: {
-              legend: {
-                position: "bottom",
-                labels: { boxWidth: 14, font: { size: 11 } }
-              },
-              tooltip: {
-                callbacks: {
-                  afterLabel: function(context) {
-                    const ds = context.dataset;
-                    if (!ds.isMinLine && ds.tradeDates && ds.tradeDates[context.dataIndex]) {
-                      return `실거래 계약일: ${ds.tradeDates[context.dataIndex]}`;
-                    }
-                    if (ds.isMinLine) {
-                      return "현재 시장 유효 최저 매물 호가";
-                    }
-                    return "";
-                  }
-                }
-              }
-            },
-            scales: {
-              y: { title: { display: true, text: "가격 (억원)" } }
-            }
+            scales: { y: { title: { display: true, text: "가격 (억원)" } } }
           }
         });
       }
     }
 
-    fetch('./data.json', { cache: 'no-store' })
-      .then(res => {
-        if (!res.ok) throw new Error('data.json not found');
-        return res.json();
-      })
+    fetch("./listings_30pyeong.json", { cache: "no-store" })
+      .then(res => res.ok ? res.json() : Promise.reject())
       .then(data => initApp(data))
-      .catch(() => initApp({ updated_at: "", complexes: [] }));
+      .catch(() => initApp([]));
   </script>
 </body>
 </html>
