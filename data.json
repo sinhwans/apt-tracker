@@ -1,0 +1,375 @@
+{
+  "updated_at": "2026-12-16 (Wed) 10:47",
+  "complexes": [
+    {
+      "id": "bangbae_hd1_34",
+      "name": "방배 현대홈타운 1차 (34평)",
+      "short_name": "방배 현대1차 (34평)",
+      "color": "#2563eb",
+      "is_34": true,
+      "history": [
+        {
+          "date": "12/16",
+          "min_ask": null,
+          "trade_price": null,
+          "trade_date": null
+        }
+      ],
+      "all_trades": [],
+      "active_month_top5": []
+    },
+    {
+      "id": "bangbae_hd1_45",
+      "name": "방배 현대홈타운 1차 (45평)",
+      "short_name": "방배 현대1차 (45평)",
+      "color": "#64748b",
+      "is_34": false,
+      "history": [
+        {
+          "date": "12/16",
+          "min_ask": null,
+          "trade_price": null,
+          "trade_date": null
+        }
+      ],
+      "all_trades": [],
+      "active_month_top5": []
+    },
+    {
+      "id": "bangbae_hd2_34",
+      "name": "방배 현대홈타운 2차 (34평)",
+      "short_name": "방배 현대2차 (34평)",
+      "color": "#16a34a",
+      "is_34": true,
+      "history": [
+        {
+          "date": "12/16",
+          "min_ask": null,
+          "trade_price": null,
+          "trade_date": null
+        }
+      ],
+      "all_trades": [],
+      "active_month_top5": []
+    },
+    {
+      "id": "bangbae_hd2_45",
+      "name": "방배 현대홈타운 2차 (45평)",
+      "short_name": "방배 현대2차 (45평)",
+      "color": "#94a3b8",
+      "is_34": false,
+      "history": [
+        {
+          "date": "12/16",
+          "min_ask": null,
+          "trade_price": null,
+          "trade_date": null
+        }
+      ],
+      "all_trades": [],
+      "active_month_top5": []
+    },
+    {
+      "id": "seoripul_ep_30",
+      "name": "서리풀 e편한세상 (30평대)",
+      "short_name": "서리풀 e편한 (34평)",
+      "color": "#d97706",
+      "is_34": true,
+      "history": [
+        {
+          "date": "12/16",
+          "min_ask": null,
+          "trade_price": 28.5,
+          "trade_date": "2026-10-29"
+        }
+      ],
+      "all_trades": [
+        {
+          "date": "2026-10-29",
+          "price": "28억 5,000",
+          "price_num": 28.5,
+          "area": "84.97㎡",
+          "floor": "7층",
+          "note": "중개거래"
+        },
+        {
+          "date": "2026-06-09",
+          "price": "26억 1,000",
+          "price_num": 26.1,
+          "area": "84.97㎡",
+          "floor": "1층",
+          "note": "중개거래"
+        }
+      ],
+      "active_month_top5": []
+    },
+    {
+      "id": "jamsil_trizium_30",
+      "name": "잠실 트리지움 (30평대)",
+      "short_name": "잠실 트리지움 (34평)",
+      "color": "#9333ea",
+      "is_34": true,
+      "history": [
+        {
+          "date": "12/16",
+          "min_ask": null,
+          "trade_price": 30.3,
+          "trade_date": "2026-10-31"
+        }
+      ],
+      "all_trades": [
+        {
+          "date": "2026-10-31",
+          "price": "30억 3,000",
+          "price_num": 30.3,
+          "area": "84.95㎡",
+          "floor": "8층",
+          "note": "중개거래"
+        },
+        {
+          "date": "2026-10-27",
+          "price": "30억 5,000",
+          "price_num": 30.5,
+          "area": "84.97㎡",
+          "floor": "20층",
+          "note": "중개거래"
+        },
+        {
+          "date": "2026-10-22",
+          "price": "31억 8,000",
+          "price_num": 31.8,
+          "area": "84.95㎡",
+          "floor": "8층",
+          "note": "중개거래"
+        },
+        {
+          "date": "2026-09-23",
+          "price": "31억",
+          "price_num": 31.0,
+          "area": "84.95㎡",
+          "floor": "16층",
+          "note": "중개거래"
+        },
+        {
+          "date": "2026-09-18",
+          "price": "32억 5,000",
+          "price_num": 32.5,
+          "area": "84.83㎡",
+          "floor": "12층",
+          "note": "중개거래"
+        },
+        {
+          "date": "2026-09-18",
+          "price": "32억",
+          "price_num": 32.0,
+          "area": "84.95㎡",
+          "floor": "17층",
+          "note": "중개거래"
+        },
+        {
+          "date": "2026-09-12",
+          "price": "32억 1,000",
+          "price_num": 32.1,
+          "area": "84.97㎡",
+          "floor": "9층",
+          "note": "중개거래"
+        },
+        {
+          "date": "2026-09-04",
+          "price": "31억",
+          "price_num": 31.0,
+          "area": "84.95㎡",
+          "floor": "11층",
+          "note": "중개거래"
+        },
+        {
+          "date": "2026-08-21",
+          "price": "32억 2,000",
+          "price_num": 32.2,
+          "area": "84.83㎡",
+          "floor": "12층",
+          "note": "중개거래"
+        },
+        {
+          "date": "2026-08-18",
+          "price": "32억 2,000",
+          "price_num": 32.2,
+          "area": "84.95㎡",
+          "floor": "21층",
+          "note": "중개거래"
+        },
+        {
+          "date": "2026-07-31",
+          "price": "32억 6,000",
+          "price_num": 32.6,
+          "area": "84.83㎡",
+          "floor": "20층",
+          "note": "중개거래"
+        },
+        {
+          "date": "2026-07-22",
+          "price": "32억 8,000",
+          "price_num": 32.8,
+          "area": "84.95㎡",
+          "floor": "21층",
+          "note": "중개거래"
+        },
+        {
+          "date": "2026-07-22",
+          "price": "32억 8,000",
+          "price_num": 32.8,
+          "area": "84.95㎡",
+          "floor": "21층",
+          "note": "중개거래"
+        },
+        {
+          "date": "2026-07-21",
+          "price": "32억",
+          "price_num": 32.0,
+          "area": "84.95㎡",
+          "floor": "4층",
+          "note": "중개거래"
+        },
+        {
+          "date": "2026-07-17",
+          "price": "32억 3,000",
+          "price_num": 32.3,
+          "area": "84.95㎡",
+          "floor": "25층",
+          "note": "중개거래"
+        },
+        {
+          "date": "2026-07-15",
+          "price": "32억",
+          "price_num": 32.0,
+          "area": "84.83㎡",
+          "floor": "18층",
+          "note": "중개거래"
+        },
+        {
+          "date": "2026-07-13",
+          "price": "30억 6,500",
+          "price_num": 30.65,
+          "area": "84.97㎡",
+          "floor": "4층",
+          "note": "중개거래"
+        },
+        {
+          "date": "2026-07-13",
+          "price": "32억",
+          "price_num": 32.0,
+          "area": "84.83㎡",
+          "floor": "12층",
+          "note": "중개거래"
+        },
+        {
+          "date": "2026-07-13",
+          "price": "30억 6,500",
+          "price_num": 30.65,
+          "area": "84.97㎡",
+          "floor": "4층",
+          "note": "중개거래"
+        },
+        {
+          "date": "2026-06-27",
+          "price": "32억",
+          "price_num": 32.0,
+          "area": "84.83㎡",
+          "floor": "7층",
+          "note": "중개거래"
+        },
+        {
+          "date": "2026-06-22",
+          "price": "31억 4,000",
+          "price_num": 31.4,
+          "area": "84.83㎡",
+          "floor": "15층",
+          "note": "중개거래"
+        },
+        {
+          "date": "2026-06-19",
+          "price": "31억",
+          "price_num": 31.0,
+          "area": "84.95㎡",
+          "floor": "30층",
+          "note": "중개거래"
+        },
+        {
+          "date": "2026-06-14",
+          "price": "30억 1,000",
+          "price_num": 30.1,
+          "area": "84.97㎡",
+          "floor": "23층",
+          "note": "중개거래"
+        },
+        {
+          "date": "2026-06-14",
+          "price": "30억 1,000",
+          "price_num": 30.1,
+          "area": "84.97㎡",
+          "floor": "23층",
+          "note": "중개거래"
+        },
+        {
+          "date": "2026-06-08",
+          "price": "31억 7,000",
+          "price_num": 31.7,
+          "area": "84.95㎡",
+          "floor": "10층",
+          "note": "중개거래"
+        }
+      ],
+      "active_month_top5": []
+    },
+    {
+      "id": "jamsil_lakepalace_30",
+      "name": "잠실 레이크팰리스 (30평대)",
+      "short_name": "잠실 레이크 (34평)",
+      "color": "#e11d48",
+      "is_34": true,
+      "history": [
+        {
+          "date": "12/16",
+          "min_ask": null,
+          "trade_price": 30.7,
+          "trade_date": "2026-09-21"
+        }
+      ],
+      "all_trades": [
+        {
+          "date": "2026-09-21",
+          "price": "30억 7,000",
+          "price_num": 30.7,
+          "area": "84.82㎡",
+          "floor": "6층",
+          "note": "중개거래"
+        },
+        {
+          "date": "2026-09-21",
+          "price": "32억",
+          "price_num": 32.0,
+          "area": "84.82㎡",
+          "floor": "9층",
+          "note": "중개거래"
+        },
+        {
+          "date": "2026-06-23",
+          "price": "30억",
+          "price_num": 30.0,
+          "area": "84.82㎡",
+          "floor": "7층",
+          "note": "중개거래"
+        },
+        {
+          "date": "2026-06-03",
+          "price": "30억 2,000",
+          "price_num": 30.2,
+          "area": "84.82㎡",
+          "floor": "28층",
+          "note": "중개거래"
+        }
+      ],
+      "active_month_top5": []
+    }
+  ]
+}
