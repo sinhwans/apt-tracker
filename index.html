@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>관심 단지 주간 최저가 & 실거래가 트래커</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --secondary: #ef4444;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Pretendard", sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 20px; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
+    h1 { font-size: 1.4rem; font-weight: 700; }
+    .update-badge { background: #e0e7ff; color: var(--primary); padding: 6px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; }
+    
+    .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 20px; }
+    .tab-btn {
+      background: var(--card); border: 1px solid var(--border); padding: 10px 16px;
+      border-radius: 8px; cursor: pointer; font-size: 0.9rem; font-weight: 600;
+      white-space: nowrap; transition: all 0.2s; color: var(--muted);
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.03); }
+    .card-title { font-size: 0.85rem; color: var(--muted); margin-bottom: 8px; }
+    .card-value { font-size: 1.5rem; font-weight: 700; }
+    .card-sub { font-size: 0.8rem; color: var(--muted); margin-top: 6px; }
+    .price-up { color: #ef4444; }
+    .price-down { color: #2563eb; }
+
+    .chart-box { margin-bottom: 24px; }
+    .chart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .chart-header h2 { font-size: 1.1rem; }
+    .canvas-wrapper { position: relative; height: 320px; width: 100%; }
+
+    .table-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .table-header h2 { font-size: 1.1rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { padding: 14px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: #f1f5f9; color: var(--muted); font-weight: 600; }
+    tr:hover { background: #f8fafc; }
+    .rank-badge {
+      display: inline-block; width: 24px; height: 24px; line-height: 24px;
+      text-align: center; border-radius: 50%; background: #e2e8f0; font-weight: 700; font-size: 0.8rem;
+    }
+    .rank-1 { background: #fef08a; color: #854d0e; }
+    .price-bold { font-weight: 700; color: var(--primary); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>관심 아파트 주간 최저가 & 실거래가 트래커</h1>
+      <div class="update-badge" id="lastUpdated">기준일: 2026-12-14 (월) 업데이트</div>
+    </header>
+
+    <div class="tabs" id="complexTabs"></div>
+
+    <div class="summary-grid">
+      <div class="card">
+        <div class="card-title">금주 최저 호가 (1위)</div>
+        <div class="card-value" id="currentMinPrice">-</div>
+        <div class="card-sub" id="weeklyDiff">전주 대비 -</div>
+      </div>
+      <div class="card">
+        <div class="card-title">최근 실거래가</div>
+        <div class="card-value" id="recentTradePrice">-</div>
+        <div class="card-sub" id="recentTradeDate">거래일: -</div>
+      </div>
+      <div class="card">
+        <div class="card-title">최저 호가 - 실거래가 괴리</div>
+        <div class="card-value" id="priceGap">-</div>
+        <div class="card-sub">호가 기준 차이</div>
+      </div>
+    </div>
+
+    <div class="card chart-box">
+      <div class="chart-header">
+        <h2>주간 최저 호가 및 실거래가 추이 (단위: 억원)</h2>
+      </div>
+      <div class="canvas-wrapper">
+        <canvas id="trendChart"></canvas>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="table-header">
+        <h2>금주 최저가 매물 TOP 5 (해당 주차 기준)</h2>
+      </div>
+      <div style="overflow-x: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>순위</th>
+              <th>호가</th>
+              <th>동 / 층</th>
+              <th>면적(공급/전용)</th>
+              <th>방향</th>
+              <th>매물 특징</th>
+            </tr>
+          </thead>
+          <tbody id="listingsBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SAMPLE_DATA = {
+      updated_at: "2026-12-14 (월) 09:00",
+      complexes: [
+        {
+          id: "bangbae_hd1_34",
+          name: "방배 현대홈타운 1차 (34평)",
+          history: [
+            { date: "11/02", min_ask: 25.5, trade_price: 24.8, trade_date: "2026-10-28" },
+            { date: "11/09", min_ask: 25.3, trade_price: null, trade_date: null },
+            { date: "11/16", min_ask: 25.0, trade_price: 24.5, trade_date: "2026-11-12" },
+            { date: "11/23", min_ask: 25.0, trade_price: null, trade_date: null },
+            { date: "11/30", min_ask: 24.8, trade_price: null, trade_date: null },
+            { date: "12/07", min_ask: 25.2, trade_price: 24.9, trade_date: "2026-12-03" },
+            { date: "12/14", min_ask: 24.9, trade_price: null, trade_date: null }
+          ],
+          current_top5: [
+            { rank: 1, price: "24억 9,000", dong: "103동", floor: "3/15층", area: "112/84㎡", dir: "남동향", desc: "급매, 기본형, 입주협의" },
+            { rank: 2, price: "25억 2,000", dong: "105동", floor: "7/15층", area: "112/84㎡", dir: "남향", desc: "올수리, 로열층, 전세끼고" },
+            { rank: 3, price: "25억 5,000", dong: "101동", floor: "11/15층", area: "112/84㎡", dir: "남서향", desc: "확장형, 전망트임" },
+            { rank: 4, price: "25억 8,000", dong: "104동", floor: "9/15층", area: "112/84㎡", dir: "남향", desc: "부분수리, 정상입주" },
+            { rank: 5, price: "26억 0,000", dong: "102동", floor: "14/15층", area: "112/84㎡", dir: "남동향", desc: "특올수리, 시스템에어컨" }
+          ]
+        },
+        {
+          id: "bangbae_hd1_45",
+          name: "방배 현대홈타운 1차 (45평)",
+          history: [
+            { date: "11/16", min_ask: 31.0, trade_price: 29.8, trade_date: "2026-11-10" },
+            { date: "11/23", min_ask: 30.8, trade_price: null, trade_date: null },
+            { date: "11/30", min_ask: 30.5, trade_price: null, trade_date: null },
+            { date: "12/07", min_ask: 30.5, trade_price: 30.1, trade_date: "2026-12-01" },
+            { date: "12/14", min_ask: 30.2, trade_price: null, trade_date: null }
+          ],
+          current_top5: [
+            { rank: 1, price: "30억 2,000", dong: "106동", floor: "4/15층", area: "149/114㎡", dir: "남향", desc: "주인거주, 급매물" },
+            { rank: 2, price: "31억 0,000", dong: "107동", floor: "10/15층", area: "149/114㎡", dir: "남향", desc: "올수리, 조용한 동" }
+          ]
+        },
+        {
+          id: "bangbae_hd2_34",
+          name: "방배 현대홈타운 2차 (34평)",
+          history: [
+            { date: "11/30", min_ask: 24.5, trade_price: 23.8, trade_date: "2026-11-20" },
+            { date: "12/07", min_ask: 24.3, trade_price: null, trade_date: null },
+            { date: "12/14", min_ask: 24.2, trade_price: null, trade_date: null }
+          ],
+          current_top5: [
+            { rank: 1, price: "24억 2,000", dong: "202동", floor: "5/15층", area: "113/84㎡", dir: "남동향", desc: "정상입주, 깔끔한 상태" }
+          ]
+        },
+        {
+          id: "bangbae_hd2_45",
+          name: "방배 현대홈타운 2차 (45평)",
+          history: [
+            { date: "12/07", min_ask: 29.8, trade_price: 28.9, trade_date: "2026-11-25" },
+            { date: "12/14", min_ask: 29.5, trade_price: null, trade_date: null }
+          ],
+          current_top5: [
+            { rank: 1, price: "29억 5,000", dong: "204동", floor: "8/15층", area: "150/114㎡", dir: "남향", desc: "확장, 입주협의" }
+          ]
+        },
+        {
+          id: "seoripul_ep_30",
+          name: "서리풀 e편한세상 (30평대)",
+          history: [
+            { date: "11/30", min_ask: 26.8, trade_price: 25.9, trade_date: "2026-11-18" },
+            { date: "12/07", min_ask: 26.5, trade_price: null, trade_date: null },
+            { date: "12/14", min_ask: 26.5, trade_price: 26.1, trade_date: "2026-12-09" }
+          ],
+          current_top5: [
+            { rank: 1, price: "26억 5,000", dong: "102동", floor: "4/12층", area: "110/84㎡", dir: "남향", desc: "풀옵션, 역세권 인접" }
+          ]
+        },
+        {
+          id: "jamsil_trizium_30",
+          name: "잠실 트리지움 (30평대)",
+          history: [
+            { date: "11/30", min_ask: 25.5, trade_price: 24.8, trade_date: "2026-11-22" },
+            { date: "12/07", min_ask: 25.2, trade_price: null, trade_date: null },
+            { date: "12/14", min_ask: 25.0, trade_price: 24.7, trade_date: "2026-12-10" }
+          ],
+          current_top5: [
+            { rank: 1, price: "25억 0,000", dong: "312동", floor: "6/25층", area: "110/84㎡", dir: "남향", desc: "급매, 확장완료, 세입자만기" }
+          ]
+        },
+        {
+          id: "jamsil_lakepalace_30",
+          name: "잠실 레이크팰리스 (30평대)",
+          history: [
+            { date: "11/30", min_ask: 26.2, trade_price: 25.5, trade_date: "2026-11-19" },
+            { date: "12/07", min_ask: 26.0, trade_price: null, trade_date: null },
+            { date: "12/14", min_ask: 25.8, trade_price: 25.4, trade_date: "2026-12-08" }
+          ],
+          current_top5: [
+            { rank: 1, price: "25억 8,000", dong: "118동", floor: "9/28층", area: "112/84㎡", dir: "남동향", desc: "석촌호수 산책로 인접, 깔끔" }
+          ]
+        }
+      ]
+    };
+
+    let chartInstance = null;
+
+    function initApp(data) {
+      document.getElementById("lastUpdated").textContent = `기준일: ${data.updated_at} 업데이트`;
+      const tabsEl = document.getElementById("complexTabs");
+      
+      data.complexes.forEach((comp, idx) => {
+        const btn = document.createElement("button");
+        btn.className = `tab-btn ${idx === 0 ? "active" : ""}`;
+        btn.textContent = comp.name;
+        btn.onclick = () => {
+          document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderComplex(comp);
+        };
+        tabsEl.appendChild(btn);
+      });
+
+      if (data.complexes.length > 0) {
+        renderComplex(data.complexes[0]);
+      }
+    }
+
+    function renderComplex(comp) {
+      const hist = comp.history;
+      const latest = hist[hist.length - 1];
+      const prev = hist.length > 1 ? hist[hist.length - 2] : null;
+
+      document.getElementById("currentMinPrice").textContent = `${latest.min_ask.toFixed(2)}억`;
+      if (prev) {
+        const diff = (latest.min_ask - prev.min_ask).toFixed(2);
+        const diffEl = document.getElementById("weeklyDiff");
+        if (diff > 0) {
+          diffEl.innerHTML = `전주 대비 <span class="price-up">▲ ${diff}억</span>`;
+        } else if (diff < 0) {
+          diffEl.innerHTML = `전주 대비 <span class="price-down">▼ ${Math.abs(diff)}억</span>`;
+        } else {
+          diffEl.textContent = "전주 대비 보합 (0.00억)";
+        }
+      }
+
+      const recentTradeItem = [...hist].reverse().find(h => h.trade_price !== null);
+      if (recentTradeItem) {
+        document.getElementById("recentTradePrice").textContent = `${recentTradeItem.trade_price.toFixed(2)}억`;
+        document.getElementById("recentTradeDate").textContent = `거래일: ${recentTradeItem.trade_date}`;
+        const gap = (latest.min_ask - recentTradeItem.trade_price).toFixed(2);
+        document.getElementById("priceGap").textContent = `${gap > 0 ? "+" : ""}${gap}억`;
+      } else {
+        document.getElementById("recentTradePrice").textContent = "데이터 없음";
+        document.getElementById("recentTradeDate").textContent = "-";
+        document.getElementById("priceGap").textContent = "-";
+      }
+
+      const ctx = document.getElementById("trendChart").getContext("2d");
+      if (chartInstance) chartInstance.destroy();
+
+      chartInstance = new Chart(ctx, {
+        type: "line",
+        data: {
+          labels: hist.map(h => h.date),
+          datasets: [
+            {
+              label: "주간 최저 호가 (1위)",
+              data: hist.map(h => h.min_ask),
+              borderColor: "#2563eb",
+              backgroundColor: "rgba(37, 99, 235, 0.1)",
+              borderWidth: 2.5,
+              tension: 0.2,
+              fill: true,
+              pointRadius: 4
+            },
+            {
+              label: "실거래가 (거래 발생 주차)",
+              data: hist.map(h => h.trade_price),
+              borderColor: "#ef4444",
+              backgroundColor: "#ef4444",
+              pointStyle: "rectRot",
+              pointRadius: 7,
+              pointHoverRadius: 9,
+              showLine: false
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            tooltip: {
+              callbacks: {
+                afterLabel: function(context) {
+                  const idx = context.dataIndex;
+                  if (context.datasetIndex === 1 && hist[idx].trade_date) {
+                    return `실거래 계약일: ${hist[idx].trade_date}`;
+                  }
+                  return "";
+                }
+              }
+            }
+          },
+          scales: {
+            y: {
+              title: { display: true, text: "가격 (억원)" }
+            }
+          }
+        }
+      });
+
+      const tbody = document.getElementById("listingsBody");
+      tbody.innerHTML = "";
+      comp.current_top5.forEach(item => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><span class="rank-badge ${item.rank === 1 ? "rank-1" : ""}">${item.rank}</span></td>
+          <td class="price-bold">${item.price}</td>
+          <td>${item.dong} ${item.floor}</td>
+          <td>${item.area}</td>
+          <td>${item.dir}</td>
+          <td>${item.desc}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    fetch('./data.json')
+      .then(res => res.json())
+      .then(data => initApp(data))
+      .catch(() => initApp(SAMPLE_DATA));
+  </script>
+</body>
+</html>
