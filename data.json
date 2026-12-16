@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16 (Wed) 12:27",
+  "updated_at": "2026-12-16 (Wed) 14:36",
   "complexes": [
     {
       "id": "bangbae_hd1_34",
@@ -10,7 +10,7 @@
       "history": [
         {
           "date": "12/16",
-          "min_ask": 5.2,
+          "min_ask": null,
           "trade_price": null,
           "trade_date": null
         }
@@ -139,12 +139,20 @@
       "history": [
         {
           "date": "12/16",
-          "min_ask": 2.6,
-          "trade_price": 26.1,
-          "trade_date": "2026-06-09"
+          "min_ask": null,
+          "trade_price": 28.5,
+          "trade_date": "2026-10-29"
         }
       ],
       "all_trades": [
+        {
+          "date": "2026-10-29",
+          "price": "28억 5,000",
+          "price_num": 28.5,
+          "area": "84.97㎡",
+          "floor": "7층",
+          "note": "중개거래"
+        },
         {
           "date": "2026-06-09",
           "price": "26억 1,000",
@@ -190,7 +198,7 @@
       "history": [
         {
           "date": "12/16",
-          "min_ask": 28.5,
+          "min_ask": null,
           "trade_price": 30.5,
           "trade_date": "2026-11-03"
         }
@@ -266,6 +274,22 @@
           "price_num": 31.0,
           "area": "84.95㎡",
           "floor": "11층",
+          "note": "중개거래"
+        },
+        {
+          "date": "2026-08-21",
+          "price": "32억 2,000",
+          "price_num": 32.2,
+          "area": "84.83㎡",
+          "floor": "12층",
+          "note": "중개거래"
+        },
+        {
+          "date": "2026-08-18",
+          "price": "32억 2,000",
+          "price_num": 32.2,
+          "area": "84.95㎡",
+          "floor": "21층",
           "note": "중개거래"
         },
         {
