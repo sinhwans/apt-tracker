@@ -1,6 +1,7 @@
 import json
 import os
 import re
+import time
 import urllib.parse
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta
@@ -137,64 +138,76 @@ def get_target_months_since_june(now: datetime) -> list[str]:
     return months
 
 
-def _request_molit_month(lawd_cd: str, deal_ymd: str) -> list[dict]:
+def _parse_molit_xml_items(xml_text: str, deal_ymd: str) -> list[dict]:
+    root = ET.fromstring(xml_text)
+    result_code = root.findtext(".//resultCode")
+    if result_code and result_code not in ("00", "000"):
+        return []
+
+    items = []
+    for item in root.findall(".//item"):
+        def get_tag(*names):
+            for n in names:
+                val = item.findtext(n)
+                if val is not None and val.strip() != "":
+                    return val.strip()
+            return ""
+
+        apt_nm = re.sub(r"\s+", "", get_tag("aptNm", "아파트"))
+        deal_amt_raw = get_tag("dealAmount", "거래금액").replace(",", "").strip()
+        area_raw = get_tag("excluUseAr", "전용면적").strip()
+        floor_raw = get_tag("floor", "층").strip()
+        year = get_tag("dealYear", "년")
+        month = get_tag("dealMonth", "월").zfill(2)
+        day = get_tag("dealDay", "일").zfill(2)
+        dealing_gbn = get_tag("dealingGbn", "거래유형") or "중개거래"
+
+        try:
+            manwon = int(deal_amt_raw)
+            area = float(area_raw)
+        except ValueError:
+            continue
+
+        date_str = f"{year}-{month}-{day}" if year and month and day else deal_ymd
+        items.append({
+            "apt_nm": apt_nm,
+            "date": date_str,
+            "price": format_manwon_to_korean(manwon),
+            "price_num": round(manwon / 10000.0, 4),
+            "area": f"{area:g}㎡",
+            "area_num": area,
+            "floor": f"{floor_raw}층" if floor_raw else "-",
+            "note": dealing_gbn,
+        })
+    return items
+
+
+def _request_molit_month(lawd_cd: str, deal_ymd: str, max_retries: int = 3) -> list[dict]:
     if not MOLIT_API_KEY:
         return []
     encoded_key = MOLIT_API_KEY if "%" in MOLIT_API_KEY else urllib.parse.quote(MOLIT_API_KEY, safe="")
+
     for endpoint in MOLIT_ENDPOINTS:
         url = (
             f"{endpoint}?serviceKey={encoded_key}"
             f"&LAWD_CD={lawd_cd}&DEAL_YMD={deal_ymd}&pageNo=1&numOfRows=1000"
         )
-        try:
-            resp = requests.get(url, timeout=20)
-            if resp.status_code != 200:
-                continue
-            text = resp.text.strip()
-            if not text.startswith("<"):
-                continue
-            root = ET.fromstring(text)
-            result_code = root.findtext(".//resultCode")
-            if result_code and result_code not in ("00", "000"):
-                continue
-            items = []
-            for item in root.findall(".//item"):
-                def get_tag(*names):
-                    for n in names:
-                        val = item.findtext(n)
-                        if val is not None and val.strip() != "":
-                            return val.strip()
-                    return ""
-
-                apt_nm = re.sub(r"\s+", "", get_tag("aptNm", "아파트"))
-                deal_amt_raw = get_tag("dealAmount", "거래금액").replace(",", "").strip()
-                area_raw = get_tag("excluUseAr", "전용면적").strip()
-                floor_raw = get_tag("floor", "층").strip()
-                year = get_tag("dealYear", "년")
-                month = get_tag("dealMonth", "월").zfill(2)
-                day = get_tag("dealDay", "일").zfill(2)
-                dealing_gbn = get_tag("dealingGbn", "거래유형") or "중개거래"
-
-                try:
-                    manwon = int(deal_amt_raw)
-                    area = float(area_raw)
-                except ValueError:
-                    continue
-
-                date_str = f"{year}-{month}-{day}" if year and month and day else deal_ymd
-                items.append({
-                    "apt_nm": apt_nm,
-                    "date": date_str,
-                    "price": format_manwon_to_korean(manwon),
-                    "price_num": round(manwon / 10000.0, 4),
-                    "area": f"{area:g}㎡",
-                    "area_num": area,
-                    "floor": f"{floor_raw}층" if floor_raw else "-",
-                    "note": dealing_gbn,
-                })
-            return items
-        except Exception as e:
-            print(f"[WARN] MOLIT request error ({lawd_cd}, {deal_ymd}): {e}")
+        for attempt in range(1, max_retries + 1):
+            try:
+                resp = requests.get(url, timeout=25)
+                if resp.status_code != 200:
+                    raise requests.RequestException(f"HTTP {resp.status_code}")
+                text = resp.text.strip()
+                if not text.startswith("<"):
+                    raise requests.RequestException("Non-XML response")
+                return _parse_molit_xml_items(text, deal_ymd)
+            except Exception as e:
+                if attempt < max_retries:
+                    sleep_sec = 1.5 * attempt
+                    time.sleep(sleep_sec)
+                else:
+                    print(f"[WARN] MOLIT request error ({lawd_cd}, {deal_ymd}) after {max_retries} tries: {e}")
+        time.sleep(0.5)
     return []
 
 
@@ -205,6 +218,7 @@ def fetch_molit_trades_since_june(target: dict, months: list[str], district_cach
         cache_key = (lawd_cd, ymd)
         if cache_key not in district_cache:
             district_cache[cache_key] = _request_molit_month(lawd_cd, ymd)
+            time.sleep(0.3)
         all_rows.extend(district_cache[cache_key])
 
     matched = []
@@ -337,3 +351,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+```[cite: 3]
