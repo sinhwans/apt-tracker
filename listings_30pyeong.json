@@ -11,7 +11,8 @@
     "exclusive_sqm": 84.98,
     "supply_py": 33.28,
     "exclusive_py": 25.71,
-    "price": "13억 3,000만"
+    "price": "13억 3,000만",
+    "regDate": "2026.12.18"
   },
   {
     "query": "목센아",
@@ -25,7 +26,8 @@
     "exclusive_sqm": 84.98,
     "supply_py": 33.28,
     "exclusive_py": 25.71,
-    "price": "13억 5,000만"
+    "price": "13억 5,000만",
+    "regDate": "2026.12.14"
   },
   {
     "query": "목센아",
@@ -39,7 +41,8 @@
     "exclusive_sqm": 84.96,
     "supply_py": 33.28,
     "exclusive_py": 25.7,
-    "price": "13억 6,000만"
+    "price": "13억 6,000만",
+    "regDate": "2026.12.16"
   },
   {
     "query": "목센아",
@@ -53,7 +56,8 @@
     "exclusive_sqm": 84.98,
     "supply_py": 33.28,
     "exclusive_py": 25.71,
-    "price": "13억 8,000만"
+    "price": "13억 8,000만",
+    "regDate": "2026.11.30"
   },
   {
     "query": "목센아",
@@ -67,7 +71,8 @@
     "exclusive_sqm": 84.98,
     "supply_py": 33.28,
     "exclusive_py": 25.71,
-    "price": "14억"
+    "price": "14억",
+    "regDate": "2026.12.16"
   },
   {
     "query": "목센아",
@@ -81,7 +86,8 @@
     "exclusive_sqm": 84.98,
     "supply_py": 33.28,
     "exclusive_py": 25.71,
-    "price": "14억"
+    "price": "14억",
+    "regDate": "2026.12.06"
   },
   {
     "query": "목센아",
@@ -95,7 +101,8 @@
     "exclusive_sqm": 84.98,
     "supply_py": 33.28,
     "exclusive_py": 25.71,
-    "price": "14억"
+    "price": "14억",
+    "regDate": "2026.12.18"
   },
   {
     "query": "목센아",
@@ -109,7 +116,8 @@
     "exclusive_sqm": 84.98,
     "supply_py": 33.28,
     "exclusive_py": 25.71,
-    "price": "14억 1,000만"
+    "price": "14억 1,000만",
+    "regDate": "2026.12.18"
   },
   {
     "query": "목센아",
@@ -118,12 +126,13 @@
     "articleNumber": "",
     "tradeType": "A1",
     "dongName": "107",
-    "floor_dir": "9/21층 / 남서향",
+    "floor_dir": "12/21층 / 남서향",
     "supply_sqm": 110.0,
     "exclusive_sqm": 84.97,
     "supply_py": 33.28,
     "exclusive_py": 25.7,
-    "price": "14억 3,000만"
+    "price": "14억 3,000만",
+    "regDate": "2026.12.18"
   },
   {
     "query": "목센아",
@@ -137,7 +146,8 @@
     "exclusive_sqm": 84.97,
     "supply_py": 33.28,
     "exclusive_py": 25.7,
-    "price": "14억 4,000만"
+    "price": "14억 4,000만",
+    "regDate": "2026.11.28"
   },
   {
     "query": "목센아",
@@ -151,21 +161,8 @@
     "exclusive_sqm": 84.98,
     "supply_py": 33.28,
     "exclusive_py": 25.71,
-    "price": "14억 5,000만"
-  },
-  {
-    "query": "목센아",
-    "complexName": "목센아",
-    "complexNumber": null,
-    "articleNumber": "",
-    "tradeType": "A1",
-    "dongName": "409",
-    "floor_dir": "고/21층 / 남동향",
-    "supply_sqm": 110.0,
-    "exclusive_sqm": 84.98,
-    "supply_py": 33.28,
-    "exclusive_py": 25.71,
-    "price": "14억 5,000만"
+    "price": "14억 5,000만",
+    "regDate": "2026.12.11"
   },
   {
     "query": "목센아",
@@ -179,7 +176,8 @@
     "exclusive_sqm": 84.97,
     "supply_py": 33.28,
     "exclusive_py": 25.7,
-    "price": "14억 5,000만"
+    "price": "14억 5,000만",
+    "regDate": "2026.12.17"
   },
   {
     "query": "목센아",
@@ -187,27 +185,29 @@
     "complexNumber": null,
     "articleNumber": "",
     "tradeType": "A1",
-    "dongName": "206",
-    "floor_dir": "중/23층 / 남동향",
-    "supply_sqm": 110.0,
-    "exclusive_sqm": 84.97,
-    "supply_py": 33.28,
-    "exclusive_py": 25.7,
-    "price": "14억 5,000만"
-  },
-  {
-    "query": "목센아",
-    "complexName": "목센아",
-    "complexNumber": null,
-    "articleNumber": "",
-    "tradeType": "A1",
-    "dongName": "103",
-    "floor_dir": "저/15층 / 남서향",
+    "dongName": "409",
+    "floor_dir": "고/21층 / 남동향",
     "supply_sqm": 110.0,
     "exclusive_sqm": 84.98,
     "supply_py": 33.28,
     "exclusive_py": 25.71,
-    "price": "14억 5,000만"
+    "price": "14억 5,000만",
+    "regDate": "2026.12.17"
+  },
+  {
+    "query": "목센아",
+    "complexName": "목센아",
+    "complexNumber": null,
+    "articleNumber": "",
+    "tradeType": "A1",
+    "dongName": "302",
+    "floor_dir": "중/16층 / 남서향",
+    "supply_sqm": 110.0,
+    "exclusive_sqm": 84.98,
+    "supply_py": 33.28,
+    "exclusive_py": 25.71,
+    "price": "14억 5,000만",
+    "regDate": "2026.12.18"
   },
   {
     "query": "목센아",
@@ -221,7 +221,8 @@
     "exclusive_sqm": 84.98,
     "supply_py": 33.28,
     "exclusive_py": 25.71,
-    "price": "14억 5,000만"
+    "price": "14억 5,000만",
+    "regDate": "2026.12.16"
   },
   {
     "query": "목센아",
@@ -229,13 +230,29 @@
     "complexNumber": null,
     "articleNumber": "",
     "tradeType": "A1",
-    "dongName": "104",
-    "floor_dir": "중/19층 / 남서향",
+    "dongName": "208",
+    "floor_dir": "저/23층 / 남동향",
+    "supply_sqm": 110.0,
+    "exclusive_sqm": 84.97,
+    "supply_py": 33.28,
+    "exclusive_py": 25.7,
+    "price": "14억 5,000만",
+    "regDate": "2026.12.16"
+  },
+  {
+    "query": "목센아",
+    "complexName": "목센아",
+    "complexNumber": null,
+    "articleNumber": "",
+    "tradeType": "A1",
+    "dongName": "103",
+    "floor_dir": "저/15층 / 남서향",
     "supply_sqm": 110.0,
     "exclusive_sqm": 84.98,
     "supply_py": 33.28,
     "exclusive_py": 25.71,
-    "price": "14억 5,000만"
+    "price": "14억 5,000만",
+    "regDate": "2026.12.16"
   },
   {
     "query": "목센아",
@@ -249,7 +266,23 @@
     "exclusive_sqm": 84.98,
     "supply_py": 33.28,
     "exclusive_py": 25.71,
-    "price": "14억 5,000만"
+    "price": "14억 5,000만",
+    "regDate": "2026.12.15"
+  },
+  {
+    "query": "목센아",
+    "complexName": "목센아",
+    "complexNumber": null,
+    "articleNumber": "",
+    "tradeType": "A1",
+    "dongName": "104",
+    "floor_dir": "중/19층 / 남서향",
+    "supply_sqm": 110.0,
+    "exclusive_sqm": 84.98,
+    "supply_py": 33.28,
+    "exclusive_py": 25.71,
+    "price": "14억 5,000만",
+    "regDate": "2026.12.16"
   },
   {
     "query": "목센아",
@@ -263,21 +296,8 @@
     "exclusive_sqm": 84.97,
     "supply_py": 33.28,
     "exclusive_py": 25.7,
-    "price": "14억 5,000만"
-  },
-  {
-    "query": "목센아",
-    "complexName": "목센아",
-    "complexNumber": null,
-    "articleNumber": "",
-    "tradeType": "A1",
-    "dongName": "106",
-    "floor_dir": "10/21층 / 남향",
-    "supply_sqm": 110.0,
-    "exclusive_sqm": 84.97,
-    "supply_py": 33.28,
-    "exclusive_py": 25.7,
-    "price": "14억 5,000만"
+    "price": "14억 5,000만",
+    "regDate": "2026.12.14"
   },
   {
     "query": "서리풀e편한세상",
@@ -291,7 +311,8 @@
     "exclusive_sqm": 84.97,
     "supply_py": 33.28,
     "exclusive_py": 25.7,
-    "price": "28억 9,000만"
+    "price": "28억 9,000만",
+    "regDate": "2026.12.14"
   },
   {
     "query": "서리풀e편한세상",
@@ -305,7 +326,8 @@
     "exclusive_sqm": 84.97,
     "supply_py": 33.28,
     "exclusive_py": 25.7,
-    "price": "29억"
+    "price": "29억",
+    "regDate": "2026.12.17"
   },
   {
     "query": "서리풀e편한세상",
@@ -319,7 +341,8 @@
     "exclusive_sqm": 84.97,
     "supply_py": 33.28,
     "exclusive_py": 25.7,
-    "price": "30억"
+    "price": "30억",
+    "regDate": "2026.11.18"
   },
   {
     "query": "서리풀e편한세상",
@@ -333,7 +356,8 @@
     "exclusive_sqm": 84.97,
     "supply_py": 33.28,
     "exclusive_py": 25.7,
-    "price": "30억 5,000만"
+    "price": "30억 5,000만",
+    "regDate": "2026.12.14"
   },
   {
     "query": "서리풀e편한세상",
@@ -347,7 +371,8 @@
     "exclusive_sqm": 84.97,
     "supply_py": 33.28,
     "exclusive_py": 25.7,
-    "price": "31억"
+    "price": "31억",
+    "regDate": "2026.12.17"
   },
   {
     "query": "서리풀e편한세상",
@@ -361,7 +386,8 @@
     "exclusive_sqm": 84.97,
     "supply_py": 33.28,
     "exclusive_py": 25.7,
-    "price": "31억"
+    "price": "31억",
+    "regDate": "2026.12.14"
   },
   {
     "query": "서리풀e편한세상",
@@ -375,7 +401,8 @@
     "exclusive_sqm": 84.97,
     "supply_py": 34.79,
     "exclusive_py": 25.7,
-    "price": "32억"
+    "price": "32억",
+    "regDate": "2026.12.02"
   },
   {
     "query": "서리풀e편한세상",
@@ -389,7 +416,8 @@
     "exclusive_sqm": 84.97,
     "supply_py": 34.79,
     "exclusive_py": 25.7,
-    "price": "32억"
+    "price": "32억",
+    "regDate": "2026.12.17"
   },
   {
     "query": "잠실트리지움",
@@ -403,7 +431,8 @@
     "exclusive_sqm": 84.83,
     "supply_py": 33.28,
     "exclusive_py": 25.66,
-    "price": "27억 9,000만"
+    "price": "27억 9,000만",
+    "regDate": "2026.12.17"
   },
   {
     "query": "잠실트리지움",
@@ -417,7 +446,8 @@
     "exclusive_sqm": 84.83,
     "supply_py": 33.28,
     "exclusive_py": 25.66,
-    "price": "27억 9,000만"
+    "price": "27억 9,000만",
+    "regDate": "2026.12.16"
   },
   {
     "query": "잠실트리지움",
@@ -431,63 +461,8 @@
     "exclusive_sqm": 84.83,
     "supply_py": 33.28,
     "exclusive_py": 25.66,
-    "price": "27억 9,000만"
-  },
-  {
-    "query": "잠실트리지움",
-    "complexName": "잠실트리지움",
-    "complexNumber": null,
-    "articleNumber": "",
-    "tradeType": "A1",
-    "dongName": "327",
-    "floor_dir": "중/25층 / 남서향",
-    "supply_sqm": 110.0,
-    "exclusive_sqm": 84.83,
-    "supply_py": 33.28,
-    "exclusive_py": 25.66,
-    "price": "28억"
-  },
-  {
-    "query": "잠실트리지움",
-    "complexName": "잠실트리지움",
-    "complexNumber": null,
-    "articleNumber": "",
-    "tradeType": "A1",
-    "dongName": "327",
-    "floor_dir": "저/25층 / 남향",
-    "supply_sqm": 110.0,
-    "exclusive_sqm": 84.83,
-    "supply_py": 33.28,
-    "exclusive_py": 25.66,
-    "price": "28억"
-  },
-  {
-    "query": "잠실트리지움",
-    "complexName": "잠실트리지움",
-    "complexNumber": null,
-    "articleNumber": "",
-    "tradeType": "A1",
-    "dongName": "331",
-    "floor_dir": "중/32층 / 남동향",
-    "supply_sqm": 110.0,
-    "exclusive_sqm": 84.95,
-    "supply_py": 33.28,
-    "exclusive_py": 25.7,
-    "price": "28억"
-  },
-  {
-    "query": "잠실트리지움",
-    "complexName": "잠실트리지움",
-    "complexNumber": null,
-    "articleNumber": "",
-    "tradeType": "A1",
-    "dongName": "327",
-    "floor_dir": "저/25층 / 남서향",
-    "supply_sqm": 110.0,
-    "exclusive_sqm": 84.83,
-    "supply_py": 33.28,
-    "exclusive_py": 25.66,
-    "price": "28억"
+    "price": "27억 9,000만",
+    "regDate": "2026.12.16"
   },
   {
     "query": "잠실트리지움",
@@ -501,7 +476,8 @@
     "exclusive_sqm": 84.97,
     "supply_py": 33.28,
     "exclusive_py": 25.7,
-    "price": "28억"
+    "price": "28억",
+    "regDate": "2026.12.17"
   },
   {
     "query": "잠실트리지움",
@@ -515,7 +491,53 @@
     "exclusive_sqm": 84.83,
     "supply_py": 33.28,
     "exclusive_py": 25.66,
-    "price": "28억"
+    "price": "28억",
+    "regDate": "2026.12.17"
+  },
+  {
+    "query": "잠실트리지움",
+    "complexName": "잠실트리지움",
+    "complexNumber": null,
+    "articleNumber": "",
+    "tradeType": "A1",
+    "dongName": "331",
+    "floor_dir": "중/32층 / 남동향",
+    "supply_sqm": 110.0,
+    "exclusive_sqm": 84.95,
+    "supply_py": 33.28,
+    "exclusive_py": 25.7,
+    "price": "28억",
+    "regDate": "2026.12.17"
+  },
+  {
+    "query": "잠실트리지움",
+    "complexName": "잠실트리지움",
+    "complexNumber": null,
+    "articleNumber": "",
+    "tradeType": "A1",
+    "dongName": "327",
+    "floor_dir": "중/25층 / 남서향",
+    "supply_sqm": 110.0,
+    "exclusive_sqm": 84.83,
+    "supply_py": 33.28,
+    "exclusive_py": 25.66,
+    "price": "28억",
+    "regDate": "2026.12.17"
+  },
+  {
+    "query": "잠실트리지움",
+    "complexName": "잠실트리지움",
+    "complexNumber": null,
+    "articleNumber": "",
+    "tradeType": "A1",
+    "dongName": "327",
+    "floor_dir": "저/25층 / 남서향",
+    "supply_sqm": 110.0,
+    "exclusive_sqm": 84.83,
+    "supply_py": 33.28,
+    "exclusive_py": 25.66,
+    "price": "28억",
+    "regDate": "2026.12.17"
   },
   {
     "query": "잠실트리지움",
@@ -529,7 +551,8 @@
     "exclusive_sqm": 84.95,
     "supply_py": 33.28,
     "exclusive_py": 25.7,
-    "price": "28억"
+    "price": "28억",
+    "regDate": "2026.12.16"
   },
   {
     "query": "잠실트리지움",
@@ -543,7 +566,8 @@
     "exclusive_sqm": 84.83,
     "supply_py": 33.28,
     "exclusive_py": 25.66,
-    "price": "28억"
+    "price": "28억",
+    "regDate": "2026.12.04"
   },
   {
     "query": "잠실트리지움",
@@ -557,7 +581,23 @@
     "exclusive_sqm": 84.83,
     "supply_py": 33.28,
     "exclusive_py": 25.66,
-    "price": "28억"
+    "price": "28억",
+    "regDate": "2026.12.16"
+  },
+  {
+    "query": "잠실트리지움",
+    "complexName": "잠실트리지움",
+    "complexNumber": null,
+    "articleNumber": "",
+    "tradeType": "A1",
+    "dongName": "327",
+    "floor_dir": "저/25층 / 남향",
+    "supply_sqm": 110.0,
+    "exclusive_sqm": 84.83,
+    "supply_py": 33.28,
+    "exclusive_py": 25.66,
+    "price": "28억",
+    "regDate": "2026.12.17"
   },
   {
     "query": "잠실트리지움",
@@ -571,7 +611,8 @@
     "exclusive_sqm": 84.83,
     "supply_py": 33.28,
     "exclusive_py": 25.66,
-    "price": "28억 4,000만"
+    "price": "28억 4,000만",
+    "regDate": "2026.12.12"
   },
   {
     "query": "잠실트리지움",
@@ -585,7 +626,8 @@
     "exclusive_sqm": 84.83,
     "supply_py": 33.28,
     "exclusive_py": 25.66,
-    "price": "28억 5,000만"
+    "price": "28억 5,000만",
+    "regDate": "2026.12.17"
   },
   {
     "query": "잠실트리지움",
@@ -599,7 +641,8 @@
     "exclusive_sqm": 84.83,
     "supply_py": 33.28,
     "exclusive_py": 25.66,
-    "price": "28억 5,000만"
+    "price": "28억 5,000만",
+    "regDate": "2026.12.17"
   },
   {
     "query": "잠실트리지움",
@@ -608,26 +651,13 @@
     "articleNumber": "",
     "tradeType": "A1",
     "dongName": "326",
-    "floor_dir": "중/25층 / 남서향",
+    "floor_dir": "고/25층 / 남향",
     "supply_sqm": 110.0,
     "exclusive_sqm": 84.83,
     "supply_py": 33.28,
     "exclusive_py": 25.66,
-    "price": "28억 5,000만"
-  },
-  {
-    "query": "잠실트리지움",
-    "complexName": "잠실트리지움",
-    "complexNumber": null,
-    "articleNumber": "",
-    "tradeType": "A1",
-    "dongName": "329",
-    "floor_dir": "저/31층 / 남향",
-    "supply_sqm": 110.0,
-    "exclusive_sqm": 84.95,
-    "supply_py": 33.28,
-    "exclusive_py": 25.7,
-    "price": "28억 5,000만"
+    "price": "28억 5,000만",
+    "regDate": "2026.12.17"
   },
   {
     "query": "잠실트리지움",
@@ -641,21 +671,8 @@
     "exclusive_sqm": 84.95,
     "supply_py": 33.28,
     "exclusive_py": 25.7,
-    "price": "28억 5,000만"
-  },
-  {
-    "query": "잠실트리지움",
-    "complexName": "잠실트리지움",
-    "complexNumber": null,
-    "articleNumber": "",
-    "tradeType": "A1",
-    "dongName": "329",
-    "floor_dir": "저/31층 / 남향",
-    "supply_sqm": 110.0,
-    "exclusive_sqm": 84.95,
-    "supply_py": 33.28,
-    "exclusive_py": 25.7,
-    "price": "28억 5,000만"
+    "price": "28억 5,000만",
+    "regDate": "2026.12.16"
   },
   {
     "query": "잠실트리지움",
@@ -669,7 +686,38 @@
     "exclusive_sqm": 84.95,
     "supply_py": 33.28,
     "exclusive_py": 25.7,
-    "price": "28억 5,000만"
+    "price": "28억 5,000만",
+    "regDate": "2026.12.14"
+  },
+  {
+    "query": "잠실트리지움",
+    "complexName": "잠실트리지움",
+    "complexNumber": null,
+    "articleNumber": "",
+    "tradeType": "A1",
+    "dongName": "329",
+    "floor_dir": "중/31층 / 남향",
+    "supply_sqm": 110.0,
+    "exclusive_sqm": 84.95,
+    "supply_py": 33.28,
+    "exclusive_py": 25.7,
+    "price": "28억 5,000만",
+    "regDate": "2026.12.14"
+  },
+  {
+    "query": "잠실트리지움",
+    "complexName": "잠실트리지움",
+    "complexNumber": null,
+    "articleNumber": "",
+    "tradeType": "A1",
+    "dongName": "334",
+    "floor_dir": "고/32층 / 남서향",
+    "supply_sqm": 110.0,
+    "exclusive_sqm": 84.95,
+    "supply_py": 33.28,
+    "exclusive_py": 25.7,
+    "price": "28억 5,000만",
+    "regDate": "2026.12.14"
   },
   {
     "query": "잠실레이크팰리스",
@@ -683,7 +731,8 @@
     "exclusive_sqm": 84.82,
     "supply_py": 34.49,
     "exclusive_py": 25.66,
-    "price": "25억 9,000만"
+    "price": "25억 9,000만",
+    "regDate": "2026.12.15"
   },
   {
     "query": "잠실레이크팰리스",
@@ -697,7 +746,8 @@
     "exclusive_sqm": 84.82,
     "supply_py": 34.49,
     "exclusive_py": 25.66,
-    "price": "26억"
+    "price": "26억",
+    "regDate": "2026.12.17"
   },
   {
     "query": "잠실레이크팰리스",
@@ -711,7 +761,8 @@
     "exclusive_sqm": 84.82,
     "supply_py": 34.49,
     "exclusive_py": 25.66,
-    "price": "26억 5,000만"
+    "price": "26억 5,000만",
+    "regDate": "2026.12.17"
   },
   {
     "query": "잠실레이크팰리스",
@@ -725,7 +776,38 @@
     "exclusive_sqm": 84.82,
     "supply_py": 34.49,
     "exclusive_py": 25.66,
-    "price": "27억"
+    "price": "27억",
+    "regDate": "2026.12.17"
+  },
+  {
+    "query": "잠실레이크팰리스",
+    "complexName": "잠실레이크팰리스",
+    "complexNumber": null,
+    "articleNumber": "",
+    "tradeType": "A1",
+    "dongName": "113",
+    "floor_dir": "저/29층 / 남동향",
+    "supply_sqm": 114.0,
+    "exclusive_sqm": 84.82,
+    "supply_py": 34.49,
+    "exclusive_py": 25.66,
+    "price": "27억",
+    "regDate": "2026.12.17"
+  },
+  {
+    "query": "잠실레이크팰리스",
+    "complexName": "잠실레이크팰리스",
+    "complexNumber": null,
+    "articleNumber": "",
+    "tradeType": "A1",
+    "dongName": "125",
+    "floor_dir": "저/22층 / 남향",
+    "supply_sqm": 114.0,
+    "exclusive_sqm": 84.82,
+    "supply_py": 34.49,
+    "exclusive_py": 25.66,
+    "price": "27억",
+    "regDate": "2026.12.17"
   },
   {
     "query": "잠실레이크팰리스",
@@ -734,12 +816,13 @@
     "articleNumber": "",
     "tradeType": "A1",
     "dongName": "105",
-    "floor_dir": "저/28층 / 남향",
+    "floor_dir": "저/28층 / 남서향",
     "supply_sqm": 114.0,
     "exclusive_sqm": 84.82,
     "supply_py": 34.49,
     "exclusive_py": 25.66,
-    "price": "27억"
+    "price": "27억",
+    "regDate": "2026.12.17"
   },
   {
     "query": "잠실레이크팰리스",
@@ -753,21 +836,8 @@
     "exclusive_sqm": 84.82,
     "supply_py": 34.49,
     "exclusive_py": 25.66,
-    "price": "27억"
-  },
-  {
-    "query": "잠실레이크팰리스",
-    "complexName": "잠실레이크팰리스",
-    "complexNumber": null,
-    "articleNumber": "",
-    "tradeType": "A1",
-    "dongName": "115",
-    "floor_dir": "중/29층 / 남동향",
-    "supply_sqm": 114.0,
-    "exclusive_sqm": 84.82,
-    "supply_py": 34.49,
-    "exclusive_py": 25.66,
-    "price": "27억"
+    "price": "27억",
+    "regDate": "2026.12.17"
   },
   {
     "query": "잠실레이크팰리스",
@@ -781,7 +851,8 @@
     "exclusive_sqm": 84.82,
     "supply_py": 34.49,
     "exclusive_py": 25.66,
-    "price": "27억"
+    "price": "27억",
+    "regDate": "2026.12.17"
   },
   {
     "query": "잠실레이크팰리스",
@@ -789,27 +860,14 @@
     "complexNumber": null,
     "articleNumber": "",
     "tradeType": "A1",
-    "dongName": "105",
-    "floor_dir": "저/28층 / 남서향",
+    "dongName": "115",
+    "floor_dir": "중/29층 / 남동향",
     "supply_sqm": 114.0,
     "exclusive_sqm": 84.82,
     "supply_py": 34.49,
     "exclusive_py": 25.66,
-    "price": "27억"
-  },
-  {
-    "query": "잠실레이크팰리스",
-    "complexName": "잠실레이크팰리스",
-    "complexNumber": null,
-    "articleNumber": "",
-    "tradeType": "A1",
-    "dongName": "125",
-    "floor_dir": "저/22층 / 남향",
-    "supply_sqm": 114.0,
-    "exclusive_sqm": 84.82,
-    "supply_py": 34.49,
-    "exclusive_py": 25.66,
-    "price": "27억"
+    "price": "27억",
+    "regDate": "2026.12.17"
   },
   {
     "query": "잠실레이크팰리스",
@@ -823,7 +881,8 @@
     "exclusive_sqm": 84.82,
     "supply_py": 34.49,
     "exclusive_py": 25.66,
-    "price": "27억"
+    "price": "27억",
+    "regDate": "2026.12.16"
   },
   {
     "query": "잠실레이크팰리스",
@@ -837,105 +896,8 @@
     "exclusive_sqm": 84.82,
     "supply_py": 34.49,
     "exclusive_py": 25.66,
-    "price": "27억"
-  },
-  {
-    "query": "잠실레이크팰리스",
-    "complexName": "잠실레이크팰리스",
-    "complexNumber": null,
-    "articleNumber": "",
-    "tradeType": "A1",
-    "dongName": "113",
-    "floor_dir": "중/29층 / 남동향",
-    "supply_sqm": 114.0,
-    "exclusive_sqm": 84.82,
-    "supply_py": 34.49,
-    "exclusive_py": 25.66,
-    "price": "27억"
-  },
-  {
-    "query": "잠실레이크팰리스",
-    "complexName": "잠실레이크팰리스",
-    "complexNumber": null,
-    "articleNumber": "",
-    "tradeType": "A1",
-    "dongName": "125",
-    "floor_dir": "고/22층 / 남서향",
-    "supply_sqm": 114.0,
-    "exclusive_sqm": 84.82,
-    "supply_py": 34.49,
-    "exclusive_py": 25.66,
-    "price": "27억 5,000만"
-  },
-  {
-    "query": "잠실레이크팰리스",
-    "complexName": "잠실레이크팰리스",
-    "complexNumber": null,
-    "articleNumber": "",
-    "tradeType": "A1",
-    "dongName": "115",
-    "floor_dir": "고/29층 / 남동향",
-    "supply_sqm": 114.0,
-    "exclusive_sqm": 84.82,
-    "supply_py": 34.49,
-    "exclusive_py": 25.66,
-    "price": "27억 5,000만"
-  },
-  {
-    "query": "잠실레이크팰리스",
-    "complexName": "잠실레이크팰리스",
-    "complexNumber": null,
-    "articleNumber": "",
-    "tradeType": "A1",
-    "dongName": "109",
-    "floor_dir": "중/28층 / 남서향",
-    "supply_sqm": 114.0,
-    "exclusive_sqm": 84.82,
-    "supply_py": 34.49,
-    "exclusive_py": 25.66,
-    "price": "27억 5,000만"
-  },
-  {
-    "query": "잠실레이크팰리스",
-    "complexName": "잠실레이크팰리스",
-    "complexNumber": null,
-    "articleNumber": "",
-    "tradeType": "A1",
-    "dongName": "115",
-    "floor_dir": "저/29층 / 남동향",
-    "supply_sqm": 114.0,
-    "exclusive_sqm": 84.82,
-    "supply_py": 34.49,
-    "exclusive_py": 25.66,
-    "price": "27억 5,000만"
-  },
-  {
-    "query": "잠실레이크팰리스",
-    "complexName": "잠실레이크팰리스",
-    "complexNumber": null,
-    "articleNumber": "",
-    "tradeType": "A1",
-    "dongName": "125",
-    "floor_dir": "저/22층 / 남향",
-    "supply_sqm": 114.0,
-    "exclusive_sqm": 84.82,
-    "supply_py": 34.49,
-    "exclusive_py": 25.66,
-    "price": "27억 5,000만"
-  },
-  {
-    "query": "잠실레이크팰리스",
-    "complexName": "잠실레이크팰리스",
-    "complexNumber": null,
-    "articleNumber": "",
-    "tradeType": "A1",
-    "dongName": "126",
-    "floor_dir": "저/22층 / 남향",
-    "supply_sqm": 114.0,
-    "exclusive_sqm": 84.82,
-    "supply_py": 34.49,
-    "exclusive_py": 25.66,
-    "price": "27억 5,000만"
+    "price": "27억",
+    "regDate": "2026.12.08"
   },
   {
     "query": "잠실레이크팰리스",
@@ -949,7 +911,113 @@
     "exclusive_sqm": 84.82,
     "supply_py": 34.49,
     "exclusive_py": 25.66,
-    "price": "27억 5,000만"
+    "price": "27억",
+    "regDate": "2026.12.17"
+  },
+  {
+    "query": "잠실레이크팰리스",
+    "complexName": "잠실레이크팰리스",
+    "complexNumber": null,
+    "articleNumber": "",
+    "tradeType": "A1",
+    "dongName": "125",
+    "floor_dir": "고/22층 / 남서향",
+    "supply_sqm": 114.0,
+    "exclusive_sqm": 84.82,
+    "supply_py": 34.49,
+    "exclusive_py": 25.66,
+    "price": "27억 5,000만",
+    "regDate": "2026.12.17"
+  },
+  {
+    "query": "잠실레이크팰리스",
+    "complexName": "잠실레이크팰리스",
+    "complexNumber": null,
+    "articleNumber": "",
+    "tradeType": "A1",
+    "dongName": "115",
+    "floor_dir": "저/29층 / 남동향",
+    "supply_sqm": 114.0,
+    "exclusive_sqm": 84.82,
+    "supply_py": 34.49,
+    "exclusive_py": 25.66,
+    "price": "27억 5,000만",
+    "regDate": "2026.12.17"
+  },
+  {
+    "query": "잠실레이크팰리스",
+    "complexName": "잠실레이크팰리스",
+    "complexNumber": null,
+    "articleNumber": "",
+    "tradeType": "A1",
+    "dongName": "115",
+    "floor_dir": "고/29층 / 남동향",
+    "supply_sqm": 114.0,
+    "exclusive_sqm": 84.82,
+    "supply_py": 34.49,
+    "exclusive_py": 25.66,
+    "price": "27억 5,000만",
+    "regDate": "2026.12.17"
+  },
+  {
+    "query": "잠실레이크팰리스",
+    "complexName": "잠실레이크팰리스",
+    "complexNumber": null,
+    "articleNumber": "",
+    "tradeType": "A1",
+    "dongName": "109",
+    "floor_dir": "중/28층 / 남서향",
+    "supply_sqm": 114.0,
+    "exclusive_sqm": 84.82,
+    "supply_py": 34.49,
+    "exclusive_py": 25.66,
+    "price": "27억 5,000만",
+    "regDate": "2026.12.17"
+  },
+  {
+    "query": "잠실레이크팰리스",
+    "complexName": "잠실레이크팰리스",
+    "complexNumber": null,
+    "articleNumber": "",
+    "tradeType": "A1",
+    "dongName": "125",
+    "floor_dir": "저/22층 / 남향",
+    "supply_sqm": 114.0,
+    "exclusive_sqm": 84.82,
+    "supply_py": 34.49,
+    "exclusive_py": 25.66,
+    "price": "27억 5,000만",
+    "regDate": "2026.12.16"
+  },
+  {
+    "query": "잠실레이크팰리스",
+    "complexName": "잠실레이크팰리스",
+    "complexNumber": null,
+    "articleNumber": "",
+    "tradeType": "A1",
+    "dongName": "126",
+    "floor_dir": "저/22층 / 남향",
+    "supply_sqm": 114.0,
+    "exclusive_sqm": 84.82,
+    "supply_py": 34.49,
+    "exclusive_py": 25.66,
+    "price": "27억 5,000만",
+    "regDate": "2026.12.12"
+  },
+  {
+    "query": "잠실레이크팰리스",
+    "complexName": "잠실레이크팰리스",
+    "complexNumber": null,
+    "articleNumber": "",
+    "tradeType": "A1",
+    "dongName": "125",
+    "floor_dir": "저/22층 / 남서향",
+    "supply_sqm": 114.0,
+    "exclusive_sqm": 84.82,
+    "supply_py": 34.49,
+    "exclusive_py": 25.66,
+    "price": "27억 5,000만",
+    "regDate": "2026.12.02"
   },
   {
     "query": "방배현대1차",
@@ -963,7 +1031,8 @@
     "exclusive_sqm": 84.96,
     "supply_py": 32.97,
     "exclusive_py": 25.7,
-    "price": "29억 4,000만"
+    "price": "29억 4,000만",
+    "regDate": "2026.12.09"
   },
   {
     "query": "방배현대1차",
@@ -977,7 +1046,8 @@
     "exclusive_sqm": 84.96,
     "supply_py": 32.97,
     "exclusive_py": 25.7,
-    "price": "29억 5,000만"
+    "price": "29억 5,000만",
+    "regDate": "2026.12.01"
   },
   {
     "query": "방배현대1차",
@@ -991,7 +1061,8 @@
     "exclusive_sqm": 84.96,
     "supply_py": 32.97,
     "exclusive_py": 25.7,
-    "price": "29억 5,000만"
+    "price": "29억 5,000만",
+    "regDate": "2026.12.12"
   },
   {
     "query": "방배현대1차",
@@ -1005,7 +1076,8 @@
     "exclusive_sqm": 84.96,
     "supply_py": 32.97,
     "exclusive_py": 25.7,
-    "price": "30억"
+    "price": "30억",
+    "regDate": "2026.11.24"
   },
   {
     "query": "방배현대1차",
@@ -1019,7 +1091,8 @@
     "exclusive_sqm": 84.96,
     "supply_py": 32.97,
     "exclusive_py": 25.7,
-    "price": "30억"
+    "price": "30억",
+    "regDate": "2026.11.23"
   },
   {
     "query": "방배현대1차",
@@ -1033,7 +1106,8 @@
     "exclusive_sqm": 84.96,
     "supply_py": 32.97,
     "exclusive_py": 25.7,
-    "price": "30억"
+    "price": "30억",
+    "regDate": "2026.12.01"
   },
   {
     "query": "방배현대홈타운2차",
@@ -1047,7 +1121,8 @@
     "exclusive_sqm": 84.94,
     "supply_py": 32.67,
     "exclusive_py": 25.69,
-    "price": "29억"
+    "price": "29억",
+    "regDate": "2026.12.17"
   },
   {
     "query": "방배현대홈타운2차",
@@ -1061,7 +1136,8 @@
     "exclusive_sqm": 84.94,
     "supply_py": 32.67,
     "exclusive_py": 25.69,
-    "price": "29억 7,000만"
+    "price": "29억 7,000만",
+    "regDate": "2026.11.20"
   },
   {
     "query": "방배현대홈타운2차",
@@ -1075,7 +1151,8 @@
     "exclusive_sqm": 84.94,
     "supply_py": 32.67,
     "exclusive_py": 25.69,
-    "price": "29억 8,000만"
+    "price": "29억 8,000만",
+    "regDate": "2026.12.12"
   },
   {
     "query": "방배현대홈타운2차",
@@ -1089,7 +1166,8 @@
     "exclusive_sqm": 84.94,
     "supply_py": 32.67,
     "exclusive_py": 25.69,
-    "price": "30억"
+    "price": "30억",
+    "regDate": "2026.12.17"
   },
   {
     "query": "방배현대홈타운2차",
@@ -1103,7 +1181,8 @@
     "exclusive_sqm": 84.94,
     "supply_py": 32.67,
     "exclusive_py": 25.69,
-    "price": "30억"
+    "price": "30억",
+    "regDate": "2026.12.07"
   },
   {
     "query": "방배롯데캐슬아르떼",
@@ -1117,7 +1196,8 @@
     "exclusive_sqm": 84.93,
     "supply_py": 34.79,
     "exclusive_py": 25.69,
-    "price": "26억 9,000만"
+    "price": "26억 9,000만",
+    "regDate": "2026.12.08"
   },
   {
     "query": "방배롯데캐슬아르떼",
@@ -1131,7 +1211,8 @@
     "exclusive_sqm": 84.93,
     "supply_py": 34.79,
     "exclusive_py": 25.69,
-    "price": "27억"
+    "price": "27억",
+    "regDate": "2026.12.15"
   },
   {
     "query": "방배롯데캐슬아르떼",
@@ -1145,7 +1226,8 @@
     "exclusive_sqm": 84.97,
     "supply_py": 34.79,
     "exclusive_py": 25.7,
-    "price": "27억 9,000만"
+    "price": "27억 9,000만",
+    "regDate": "2026.12.12"
   },
   {
     "query": "방배롯데캐슬아르떼",
@@ -1159,7 +1241,8 @@
     "exclusive_sqm": 84.93,
     "supply_py": 34.79,
     "exclusive_py": 25.69,
-    "price": "28억"
+    "price": "28억",
+    "regDate": "2026.12.11"
   },
   {
     "query": "방배롯데캐슬아르떼",
@@ -1173,7 +1256,8 @@
     "exclusive_sqm": 84.97,
     "supply_py": 34.79,
     "exclusive_py": 25.7,
-    "price": "29억"
+    "price": "29억",
+    "regDate": "2026.12.17"
   },
   {
     "query": "방배롯데캐슬아르떼",
@@ -1187,7 +1271,8 @@
     "exclusive_sqm": 84.91,
     "supply_py": 34.79,
     "exclusive_py": 25.69,
-    "price": "31억"
+    "price": "31억",
+    "regDate": "2026.12.15"
   },
   {
     "query": "방배롯데캐슬아르떼",
@@ -1201,7 +1286,8 @@
     "exclusive_sqm": 84.91,
     "supply_py": 34.79,
     "exclusive_py": 25.69,
-    "price": "31억 5,000만"
+    "price": "31억 5,000만",
+    "regDate": "2026.12.11"
   },
   {
     "query": "방배롯데캐슬아르떼",
@@ -1215,35 +1301,8 @@
     "exclusive_sqm": 84.91,
     "supply_py": 34.79,
     "exclusive_py": 25.69,
-    "price": "32억"
-  },
-  {
-    "query": "방배롯데캐슬아르떼",
-    "complexName": "방배롯데캐슬아르떼",
-    "complexNumber": null,
-    "articleNumber": "",
-    "tradeType": "A1",
-    "dongName": "104",
-    "floor_dir": "중/17층 / 남서향",
-    "supply_sqm": 115.0,
-    "exclusive_sqm": 84.93,
-    "supply_py": 34.79,
-    "exclusive_py": 25.69,
-    "price": "32억"
-  },
-  {
-    "query": "방배롯데캐슬아르떼",
-    "complexName": "방배롯데캐슬아르떼",
-    "complexNumber": null,
-    "articleNumber": "",
-    "tradeType": "A1",
-    "dongName": "104",
-    "floor_dir": "중/17층 / 남서향",
-    "supply_sqm": 115.0,
-    "exclusive_sqm": 84.93,
-    "supply_py": 34.79,
-    "exclusive_py": 25.69,
-    "price": "32억"
+    "price": "32억",
+    "regDate": "2026.12.17"
   },
   {
     "query": "방배롯데캐슬아르떼",
@@ -1257,7 +1316,38 @@
     "exclusive_sqm": 84.91,
     "supply_py": 34.79,
     "exclusive_py": 25.69,
-    "price": "32억"
+    "price": "32억",
+    "regDate": "2026.12.16"
+  },
+  {
+    "query": "방배롯데캐슬아르떼",
+    "complexName": "방배롯데캐슬아르떼",
+    "complexNumber": null,
+    "articleNumber": "",
+    "tradeType": "A1",
+    "dongName": "104",
+    "floor_dir": "중/17층 / 남서향",
+    "supply_sqm": 115.0,
+    "exclusive_sqm": 84.93,
+    "supply_py": 34.79,
+    "exclusive_py": 25.69,
+    "price": "32억",
+    "regDate": "2026.12.16"
+  },
+  {
+    "query": "방배롯데캐슬아르떼",
+    "complexName": "방배롯데캐슬아르떼",
+    "complexNumber": null,
+    "articleNumber": "",
+    "tradeType": "A1",
+    "dongName": "104",
+    "floor_dir": "중/17층 / 남서향",
+    "supply_sqm": 115.0,
+    "exclusive_sqm": 84.93,
+    "supply_py": 34.79,
+    "exclusive_py": 25.69,
+    "price": "32억",
+    "regDate": "2026.12.16"
   },
   {
     "query": "방배롯데캐슬아르떼",
@@ -1271,7 +1361,8 @@
     "exclusive_sqm": 84.97,
     "supply_py": 34.79,
     "exclusive_py": 25.7,
-    "price": "33억"
+    "price": "33억",
+    "regDate": "2026.12.17"
   },
   {
     "query": "방배롯데캐슬아르떼",
@@ -1285,7 +1376,8 @@
     "exclusive_sqm": 84.93,
     "supply_py": 34.79,
     "exclusive_py": 25.69,
-    "price": "33억 5,000만"
+    "price": "33억 5,000만",
+    "regDate": "2026.12.17"
   },
   {
     "query": "방배롯데캐슬아르떼",
@@ -1299,7 +1391,8 @@
     "exclusive_sqm": 84.93,
     "supply_py": 34.79,
     "exclusive_py": 25.69,
-    "price": "34억 5,000만"
+    "price": "34억 5,000만",
+    "regDate": "2026.12.14"
   },
   {
     "query": "방배롯데캐슬아르떼",
@@ -1313,6 +1406,7 @@
     "exclusive_sqm": 84.91,
     "supply_py": 34.79,
     "exclusive_py": 25.69,
-    "price": "35억"
+    "price": "35억",
+    "regDate": "2026.12.17"
   }
 ]
