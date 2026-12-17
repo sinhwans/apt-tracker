@@ -49,9 +49,10 @@
     .card.clickable:hover { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(15,23,42,0.06); }
     .card-title { font-size: 0.84rem; color: var(--muted); margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
     .card-value { font-size: 1.45rem; font-weight: 700; }
-    .compare-price-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
-    .compare-tx-inline { display: inline-flex; align-items: baseline; gap: 4px; font-size: 0.92rem; font-weight: 700; color: #334155; }
-    .compare-tx-tag { font-size: 0.72rem; font-weight: 600; color: var(--muted); }
+    .compare-price-row { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; margin-top: 2px; }
+    .compare-tx-inline { display: inline-flex; align-items: baseline; gap: 5px; margin-left: auto; }
+    .compare-tx-tag { font-size: 0.78rem; font-weight: 600; color: var(--muted); }
+    .compare-tx-val { font-size: 1.45rem; font-weight: 700; color: #334155; }
     .card-sub { font-size: 0.8rem; color: var(--muted); margin-top: 6px; }
 
     .chart-box { margin-bottom: 20px; }
@@ -234,7 +235,7 @@
     function formatKoreanEokCheon(val) {
       const b = parsePriceToBillion(val);
       if (b === null || Number.isNaN(b)) return "-";
-      const totalCheon = Math.round(b * 10);
+      const totalCheon = Math.floor((b + 1e-9) * 10);
       const eok = Math.floor(totalCheon / 10);
       const cheon = totalCheon % 10;
       if (eok > 0 && cheon > 0) return `${eok}억${cheon}천`;
@@ -245,14 +246,22 @@
 
     function getRealTxList(complexName) {
       if (!complexName) return [];
-      if (Array.isArray(realTxMap[complexName])) return realTxMap[complexName];
-      const compactTarget = complexName.replace(/\s+/g, "").toLowerCase();
-      for (const [k, v] of Object.entries(realTxMap)) {
-        if (k.replace(/\s+/g, "").toLowerCase() === compactTarget && Array.isArray(v)) {
-          return v;
+      let list = [];
+      if (Array.isArray(realTxMap[complexName])) {
+        list = [...realTxMap[complexName]];
+      } else {
+        const compactTarget = complexName.replace(/\s+/g, "").toLowerCase();
+        for (const [k, v] of Object.entries(realTxMap)) {
+          if (k.replace(/\s+/g, "").toLowerCase() === compactTarget && Array.isArray(v)) {
+            list = [...v];
+            break;
+          }
         }
       }
-      return [];
+      if (complexName === "목센아") {
+        list.sort((a, b) => String(b.regDate || b.dealDate || "").localeCompare(String(a.regDate || a.dealDate || "")));
+      }
+      return list;
     }
 
     function openRealTxModal(complexName, clickedListing = null) {
@@ -426,7 +435,7 @@
       if (txList.length > 0) {
         const latest = txList[0];
         document.getElementById("realTxLatestSub").textContent =
-          `최근 ${formatKoreanEokCheon(latest.price)} (${latest.regDate || latest.dealDate || "-"})`;
+          `최근 ${latest.price || "-"} (${latest.regDate || latest.dealDate || "-"})`;
       } else {
         document.getElementById("realTxLatestSub").textContent = "등록된 실거래 내역 없음";
       }
@@ -483,7 +492,7 @@
       groupedComplexes.forEach(c => {
         const txList = getRealTxList(c.name);
         const latestTx = txList.length > 0 ? txList[0] : null;
-        const latestTxFormatted = latestTx ? formatKoreanEokCheon(latestTx.price) : "-";
+        const latestTxRawPrice = latestTx && latestTx.price ? latestTx.price : "-";
         const card = document.createElement("div");
         card.className = "card clickable";
         card.style.borderTop = `4px solid ${c.color}`;
@@ -495,7 +504,7 @@
           </div>
           <div class="compare-price-row">
             <div class="card-value" style="color:${c.color};">${formatKoreanEokCheon(c.minPrice)}</div>
-            <div class="compare-tx-inline"><span class="compare-tx-tag">실거래</span>${latestTxFormatted}</div>
+            <div class="compare-tx-inline"><span class="compare-tx-tag">실거래</span><span class="compare-tx-val">${latestTxRawPrice}</span></div>
           </div>
           <div class="card-sub">최저 호가 기준 (최고 ${formatKoreanEokCheon(c.maxPrice)}) · 클릭 시 실거래 상세</div>
         `;
@@ -517,7 +526,7 @@
       groupedComplexes.forEach(c => {
         const txList = getRealTxList(c.name);
         const latestTxText = txList.length
-          ? `${formatKoreanEokCheon(txList[0].price)} (${txList[0].regDate || txList[0].dealDate || "-"}) · 총 ${txList.length}건`
+          ? `${txList[0].price || "-"} (${txList[0].regDate || txList[0].dealDate || "-"}) · 총 ${txList.length}건`
           : "내역 없음";
         const tr = document.createElement("tr");
         tr.className = "row-clickable";
