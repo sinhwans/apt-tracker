@@ -15,13 +15,18 @@ except Exception:
 HOME_URL = "https://fin.land.naver.com/"
 
 TARGET_COMPLEXES = [
+    ("서리풀e편한세상", "방배동", ["서리풀", "e편한세상"]),
     ("잠실트리지움", "잠실동", ["트리지움"]),
     ("잠실레이크팰리스", "잠실동", ["레이크팰리스"]),
     ("방배현대1차", "방배동", ["방배현대1차", "현대1차", "현대홈타운1차"]),
     ("방배현대홈타운2차", "방배동", ["현대홈타운2차", "현대홈타운 2차"]),
-    ("서리풀e편한세상", "방배동", ["서리풀", "e편한세상"]),
     ("방배롯데캐슬아르떼", "방배동", ["롯데캐슬아르떼", "아르떼"]),
 ]
+
+# 면적 팝업 없이 가격순 조회 후 DOM에서 30평대만 추려낼 단지
+NO_POPUP_AREA_COMPLEXES = {
+    "서리풀e편한세상",
+}
 
 # 특정 면적(공급㎡ 또는 세대수 키워드)이 고정된 단지
 COMPLEX_AREA_KEYWORDS = {
@@ -164,19 +169,30 @@ def find_top_area_button(page, expected_keys=()) -> dict | None:
         for (const el of document.querySelectorAll('button, a, div, span')) {
             const r = el.getBoundingClientRect();
             if (r.width <= 0 || r.height <= 0) continue;
-            if (r.x < 80 || r.x > 650 || r.y < 180 || r.y > 265) continue;
-            if (r.width < 24 || r.width > 240 || r.height < 16 || r.height > 65) continue;
+            if (r.x < 80 || r.x > 650 || r.y < 180 || r.y > 375) continue;
+            if (r.width < 24 || r.width > 220 || r.height < 16 || r.height > 65) continue;
             const txt = (el.innerText || '').trim().replace(/\\s+/g, ' ');
+            if (!txt || txt.length > 30) continue;
+            if (/매매|억|만|동|층|향|세대|인테리어|전체동|가격|전세|월세|랭킹|최신순|인기순/.test(txt)) continue;
+
             const norm = txt.replace(/,/g, '');
             const matchedKey = keys.some(k => norm.includes(k));
             const is30sSqm = /10\\d㎡|11\\d㎡|12\\d㎡|\\(84\\)/.test(norm);
-            if (txt.includes('전체면적') || matchedKey || is30sSqm) {
-                cands.push({
-                    area: r.width * r.height,
-                    x: Math.round(r.x + r.width / 2),
-                    y: Math.round(r.y + r.height / 2),
-                    txt
+            const isAreaBtn = txt.includes('전체면적') || (txt.includes('면적') && (txt.includes('∨') || txt.includes('∧')));
+            if (isAreaBtn || matchedKey || is30sSqm) {
+                const hasChildMatch = Array.from(el.children || []).some(ch => {
+                    const cr = ch.getBoundingClientRect();
+                    const ct = (ch.innerText || '').trim().replace(/\\s+/g, ' ');
+                    return cr.width > 0 && cr.height > 0 && (ct.includes('전체면적') || ct.includes('면적') || ct.includes('㎡'));
                 });
+                if (!hasChildMatch) {
+                    cands.push({
+                        area: r.width * r.height,
+                        x: Math.round(r.x + r.width / 2),
+                        y: Math.round(r.y + r.height / 2),
+                        txt
+                    });
+                }
             }
         }
         cands.sort((a, b) => a.area - b.area);
@@ -211,11 +227,13 @@ def click_area_filter_open(page, expected_keys) -> bool:
         try:
             loc = page.locator("button:has-text('전체면적')").first
             if loc.is_visible(timeout=800):
-                loc.click(timeout=2000)
-                time.sleep(0.9)
-                if is_area_popup_open(page):
-                    print("       [AREA] locator 클릭으로 팝업 열림 확인!")
-                    return True
+                box = loc.bounding_box()
+                if box and 80 <= box["x"] <= 650 and 180 <= box["y"] <= 375:
+                    loc.click(timeout=2000)
+                    time.sleep(0.9)
+                    if is_area_popup_open(page):
+                        print("       [AREA] locator 클릭으로 팝업 열림 확인!")
+                        return True
         except Exception:
             pass
     print("       [WARN] 전체면적 팝업이 열리지 않았습니다.")
@@ -312,6 +330,10 @@ def close_area_popup_and_verify(page, expected_keys) -> bool:
 
 
 def select_target_area_in_popup(page, complex_query: str) -> bool:
+    if complex_query in NO_POPUP_AREA_COMPLEXES:
+        print(f"       [AREA] {complex_query}: 면적 팝업 생략 -> 가격순 조회 후 DOM에서 30평대 필터링")
+        return True
+
     expected_keys = COMPLEX_AREA_KEYWORDS.get(complex_query, ())
     if not click_area_filter_open(page, expected_keys):
         return False
