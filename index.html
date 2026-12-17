@@ -45,6 +45,8 @@
 
     .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 16px; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.03); }
+    .card.clickable { cursor: pointer; transition: transform 0.12s, box-shadow 0.12s; }
+    .card.clickable:hover { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(15,23,42,0.06); }
     .card-title { font-size: 0.84rem; color: var(--muted); margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
     .card-value { font-size: 1.45rem; font-weight: 700; }
     .card-sub { font-size: 0.8rem; color: var(--muted); margin-top: 6px; }
@@ -60,15 +62,49 @@
     table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
     th, td { padding: 12px 10px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
     th { background: #f1f5f9; color: var(--muted); font-weight: 600; }
-    tr:hover { background: #f8fafc; }
+    tbody tr.row-clickable { cursor: pointer; }
+    tbody tr.row-clickable:hover { background: #eff6ff; }
     .rank-badge {
       display: inline-block; width: 22px; height: 22px; line-height: 22px;
       text-align: center; border-radius: 50%; background: #e2e8f0; font-weight: 700; font-size: 0.78rem;
     }
     .rank-1 { background: #fef08a; color: #854d0e; }
     .price-bold { font-weight: 700; color: var(--primary); }
+    .tx-chip {
+      display: inline-block; background: #eef2ff; color: #1d4ed8; border: 1px solid #c7d2fe;
+      padding: 3px 8px; border-radius: 6px; font-size: 0.76rem; font-weight: 600;
+    }
     .color-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
     .empty-notice { text-align: center; color: var(--muted); padding: 28px 12px; }
+
+    /* 실거래 상세 모달 */
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.5);
+      z-index: 1000; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-panel {
+      background: #ffffff; border: 1px solid var(--border); border-radius: 14px;
+      width: 100%; max-width: 560px; max-height: 82vh; overflow: auto;
+      padding: 20px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 10px; }
+    .modal-title { font-size: 1.1rem; font-weight: 700; }
+    .modal-close {
+      border: 1px solid var(--border); background: #f8fafc; color: var(--text);
+      border-radius: 8px; padding: 6px 12px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    }
+    .modal-sub { font-size: 0.82rem; color: var(--muted); margin-bottom: 14px; line-height: 1.45; }
+    .tx-item {
+      border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px;
+      margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      background: #fafcff;
+    }
+    .tx-price { font-size: 1rem; font-weight: 700; color: var(--primary); }
+    .tx-meta { font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
+    .tx-date-box { text-align: right; font-size: 0.82rem; color: var(--text); }
+    .tx-date-label { color: var(--muted); font-size: 0.74rem; }
+    .tx-date-val { font-weight: 700; margin-top: 2px; }
   </style>
 </head>
 <body>
@@ -96,6 +132,14 @@
         <div class="card-value" id="maxAskVal">-</div>
         <div class="card-sub">공급 30평대(40평대 제외)</div>
       </div>
+      <div class="card clickable" id="realTxSummaryCard" onclick="openRealTxModal(currentComplex ? currentComplex.name : '')">
+        <div class="card-title">
+          <span>국토부 실거래 내역</span>
+          <span class="tx-chip">상세 보기</span>
+        </div>
+        <div class="card-value" id="realTxCountVal">-</div>
+        <div class="card-sub" id="realTxLatestSub">눌러서 실거래 금액·등록일 확인</div>
+      </div>
     </div>
 
     <div class="summary-grid" id="compareSummaryGrid" style="display: none;"></div>
@@ -112,7 +156,7 @@
     <div class="card">
       <div class="table-header">
         <h2 id="tableTitle">공급 30평대 매매 매물 목록</h2>
-        <span class="period-badge">대상: 방배 현대1·2차 / 서리풀 e편한 / 방배롯데캐슬아르떼 / 잠실 트리지움·레이크팰리스</span>
+        <span class="period-badge">매물 행을 누르면 해당 단지 실거래 상세(금액·등록일)가 표시됩니다</span>
       </div>
       <div style="overflow-x: auto;">
         <table id="mainTable">
@@ -120,6 +164,18 @@
           <tbody id="listingsBody"></tbody>
         </table>
       </div>
+    </div>
+  </div>
+
+  <!-- 국토부 실거래 상세 모달 -->
+  <div class="modal-backdrop" id="realTxModal" onclick="if (event.target === this) closeRealTxModal()">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div class="modal-title" id="modalComplexTitle">국토부 실거래 상세</div>
+        <button type="button" class="modal-close" onclick="closeRealTxModal()">닫기</button>
+      </div>
+      <div class="modal-sub" id="modalComplexSub"></div>
+      <div id="modalTxList"></div>
     </div>
   </div>
 
@@ -135,6 +191,7 @@
     ];
 
     let groupedComplexes = [];
+    let realTxMap = {};
     let chartInstance = null;
     let viewMode = "single";
     let currentComplex = null;
@@ -173,6 +230,67 @@
     function formatBillion(b) {
       if (b === null || b === undefined || Number.isNaN(b)) return "-";
       return `${Number(b).toFixed(2)}억`;
+    }
+
+    function getRealTxList(complexName) {
+      if (!complexName) return [];
+      if (Array.isArray(realTxMap[complexName])) return realTxMap[complexName];
+      const compactTarget = complexName.replace(/\s+/g, "").toLowerCase();
+      for (const [k, v] of Object.entries(realTxMap)) {
+        if (k.replace(/\s+/g, "").toLowerCase() === compactTarget && Array.isArray(v)) {
+          return v;
+        }
+      }
+      return [];
+    }
+
+    function openRealTxModal(complexName, clickedListing = null) {
+      if (!complexName) return;
+      const txList = getRealTxList(complexName);
+      document.getElementById("modalComplexTitle").textContent = `${complexName} · 국토부 실거래 상세`;
+
+      let subText = `등록된 실거래 ${txList.length}건 (거래금액 · 등록일)`;
+      if (clickedListing) {
+        const loc = [
+          clickedListing.dongName ? `${clickedListing.dongName}동` : "",
+          clickedListing.floor_dir || ""
+        ].filter(Boolean).join(" / ");
+        subText = `선택 매물 호가: ${clickedListing.price || "-"}${loc ? ` (${loc})` : ""} · 실거래 ${txList.length}건`;
+      }
+      document.getElementById("modalComplexSub").textContent = subText;
+
+      const listEl = document.getElementById("modalTxList");
+      if (!txList.length) {
+        listEl.innerHTML = `<div class="empty-notice">해당 단지의 국토부 실거래 데이터가 없습니다.</div>`;
+      } else {
+        listEl.innerHTML = txList.map(tx => {
+          const regDate = tx.regDate || tx.dealDate || "-";
+          const metaParts = [
+            tx.umdNm || "",
+            tx.floor ? `${tx.floor}층` : "",
+            tx.area_info || ""
+          ].filter(Boolean).join(" · ");
+
+          return `
+            <div class="tx-item">
+              <div>
+                <div class="tx-price">${tx.price || "-"}</div>
+                <div class="tx-meta">${metaParts || "실거래 상세"}</div>
+              </div>
+              <div class="tx-date-box">
+                <div class="tx-date-label">등록일</div>
+                <div class="tx-date-val">${regDate}</div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      document.getElementById("realTxModal").classList.add("open");
+    }
+
+    function closeRealTxModal() {
+      document.getElementById("realTxModal").classList.remove("open");
     }
 
     function normalizeRawListings(rawList) {
@@ -225,7 +343,8 @@
       });
     }
 
-    function initApp(rawList) {
+    function initApp(rawList, txData) {
+      realTxMap = (txData && typeof txData === "object") ? txData : {};
       groupedComplexes = normalizeRawListings(rawList);
       const totalItems = groupedComplexes.reduce((acc, c) => acc + c.items.length, 0);
       document.getElementById("lastUpdated").textContent = `공급 30평대 매매 총 ${totalItems}건`;
@@ -274,6 +393,16 @@
       document.getElementById("minAskVal").textContent = formatBillion(comp.minPrice);
       document.getElementById("maxAskVal").textContent = formatBillion(comp.maxPrice);
 
+      const txList = getRealTxList(comp.name);
+      document.getElementById("realTxCountVal").textContent = `${txList.length}건`;
+      if (txList.length > 0) {
+        const latest = txList[0];
+        document.getElementById("realTxLatestSub").textContent =
+          `최근 ${latest.price || "-"} (${latest.regDate || latest.dealDate || "-"})`;
+      } else {
+        document.getElementById("realTxLatestSub").textContent = "등록된 실거래 내역 없음";
+      }
+
       document.getElementById("listingsHead").innerHTML = `
         <tr>
           <th>순번</th>
@@ -282,7 +411,7 @@
           <th>층 / 향</th>
           <th>공급면적</th>
           <th>전용면적</th>
-          <th>매물번호</th>
+          <th>실거래 상세</th>
         </tr>
       `;
 
@@ -296,6 +425,8 @@
           const supplyText = it.supply_py ? `${it.supply_py}평 (${it.supply_sqm || "-"}㎡)` : `${it.supply_sqm || "-"}㎡`;
           const exclText = it.exclusive_py ? `${it.exclusive_py}평 (${it.exclusive_sqm || "-"}㎡)` : `${it.exclusive_sqm || "-"}㎡`;
           const tr = document.createElement("tr");
+          tr.className = "row-clickable";
+          tr.onclick = () => openRealTxModal(comp.name, it);
           tr.innerHTML = `
             <td><span class="rank-badge ${idx === 0 ? "rank-1" : ""}">${idx + 1}</span></td>
             <td class="price-bold">${it.price || "-"}</td>
@@ -303,7 +434,7 @@
             <td>${it.floor_dir || "-"}</td>
             <td>${supplyText}</td>
             <td>${exclText}</td>
-            <td>${it.articleNumber || "-"}</td>
+            <td><span class="tx-chip">실거래 ${txList.length}건</span></td>
           `;
           tbody.appendChild(tr);
         });
@@ -322,16 +453,18 @@
       const grid = document.getElementById("compareSummaryGrid");
       grid.innerHTML = "";
       groupedComplexes.forEach(c => {
+        const txList = getRealTxList(c.name);
         const card = document.createElement("div");
-        card.className = "card";
+        card.className = "card clickable";
         card.style.borderTop = `4px solid ${c.color}`;
+        card.onclick = () => openRealTxModal(c.name);
         card.innerHTML = `
           <div class="card-title">
             <span><span class="color-dot" style="background:${c.color};"></span>${c.name}</span>
-            <span>${c.items.length}건</span>
+            <span>${c.items.length}건 · 실거래 ${txList.length}건</span>
           </div>
           <div class="card-value" style="color:${c.color};">${formatBillion(c.minPrice)}</div>
-          <div class="card-sub">최저 호가 기준 (최고 ${formatBillion(c.maxPrice)})</div>
+          <div class="card-sub">최저 호가 기준 (최고 ${formatBillion(c.maxPrice)}) · 클릭 시 실거래 상세</div>
         `;
         grid.appendChild(card);
       });
@@ -342,24 +475,26 @@
           <th>매물 수</th>
           <th>최저 호가</th>
           <th>최고 호가</th>
-          <th>대표 최저 매물(동/면적/번호)</th>
+          <th>국토부 실거래</th>
         </tr>
       `;
 
       const tbody = document.getElementById("listingsBody");
       tbody.innerHTML = "";
       groupedComplexes.forEach(c => {
-        const top = c.items[0];
-        const repText = top
-          ? `${top.dongName ? top.dongName + "동 " : ""}${top.supply_py || "-"}평 (#${top.articleNumber || "-"})`
-          : "-";
+        const txList = getRealTxList(c.name);
+        const latestTxText = txList.length
+          ? `${txList[0].price} (${txList[0].regDate || txList[0].dealDate || "-"}) · 총 ${txList.length}건`
+          : "내역 없음";
         const tr = document.createElement("tr");
+        tr.className = "row-clickable";
+        tr.onclick = () => openRealTxModal(c.name);
         tr.innerHTML = `
           <td style="font-weight:700;"><span class="color-dot" style="background:${c.color};"></span>${c.name}</td>
           <td>${c.items.length}건</td>
           <td class="price-bold" style="color:${c.color};">${formatBillion(c.minPrice)}</td>
           <td>${formatBillion(c.maxPrice)}</td>
-          <td>${repText}</td>
+          <td><span class="tx-chip">${latestTxText}</span></td>
         `;
         tbody.appendChild(tr);
       });
@@ -420,10 +555,12 @@
       }
     }
 
-    fetch("./listings_30pyeong.json", { cache: "no-store" })
-      .then(res => res.ok ? res.json() : Promise.reject())
-      .then(data => initApp(data))
-      .catch(() => initApp([]));
+    Promise.all([
+      fetch("./listings_30pyeong.json", { cache: "no-store" }).then(r => r.ok ? r.json() : []),
+      fetch("./real_transactions.json", { cache: "no-store" }).then(r => r.ok ? r.json() : {})
+    ])
+      .then(([listingsData, txData]) => initApp(listingsData, txData))
+      .catch(() => initApp([], {}));
   </script>
 </body>
 </html>
