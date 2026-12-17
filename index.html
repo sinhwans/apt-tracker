@@ -198,7 +198,7 @@
     let groupedComplexes = [];
     let realTxMap = {};
     let chartInstance = null;
-    let viewMode = "single";
+    let viewMode = "compare";
     let currentComplex = null;
 
     function isExcluded40s(item) {
@@ -389,8 +389,8 @@
 
       if (moksenComp) {
         const moksenBtn = document.createElement("button");
-        moksenBtn.className = "tab-btn compare-tab active";
-        moksenBtn.textContent = `🏢 목센아 (${moksenComp.items.length})`;
+        moksenBtn.className = "tab-btn compare-tab";
+        moksenBtn.textContent = `${moksenComp.name} (${moksenComp.items.length})`;
         moksenBtn.onclick = () => {
           document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
           moksenBtn.classList.add("active");
@@ -400,7 +400,7 @@
       }
 
       const compareBtn = document.createElement("button");
-      compareBtn.className = "tab-btn compare-tab";
+      compareBtn.className = "tab-btn compare-tab active";
       compareBtn.textContent = "📊 단지 종합비교";
       compareBtn.onclick = () => {
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
@@ -409,11 +409,7 @@
       };
       tabsEl.appendChild(compareBtn);
 
-      if (moksenComp) {
-        selectComplex(moksenComp);
-      } else if (groupedComplexes.length > 0) {
-        selectComplex(groupedComplexes[0]);
-      }
+      selectCompareMode();
     }
 
     function selectComplex(comp) {
