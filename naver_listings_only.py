@@ -1,4 +1,3 @@
-import csv
 import json
 import re
 import sys
@@ -14,27 +13,36 @@ except Exception:
 
 HOME_URL = "https://fin.land.naver.com/"
 
+# (검색어, 동 힌트, 매칭 토큰, 표시명/저장명)
 TARGET_COMPLEXES = [
-    ("서리풀e편한세상", "방배동", ["서리풀", "e편한세상"]),
-    ("잠실트리지움", "잠실동", ["트리지움"]),
-    ("잠실레이크팰리스", "잠실동", ["레이크팰리스"]),
-    ("방배현대1차", "방배동", ["방배현대1차", "현대1차", "현대홈타운1차"]),
-    ("방배현대홈타운2차", "방배동", ["현대홈타운2차", "현대홈타운 2차"]),
-    ("방배롯데캐슬아르떼", "방배동", ["롯데캐슬아르떼", "아르떼"]),
+    ("목동센트럴아이파크위브", "신월동", ["목동센트럴아이파크위브", "센트럴아이파크위브", "목센아"], "목센아"),
+    ("서리풀e편한세상", "방배동", ["서리풀", "e편한세상"], "서리풀e편한세상"),
+    ("잠실트리지움", "잠실동", ["트리지움"], "잠실트리지움"),
+    ("잠실레이크팰리스", "잠실동", ["레이크팰리스"], "잠실레이크팰리스"),
+    ("방배현대1차", "방배동", ["방배현대1차", "현대1차", "현대홈타운1차"], "방배현대1차"),
+    ("방배현대홈타운2차", "방배동", ["현대홈타운2차", "현대홈타운 2차"], "방배현대홈타운2차"),
+    ("방배롯데캐슬아르떼", "방배동", ["롯데캐슬아르떼", "아르떼"], "방배롯데캐슬아르떼"),
 ]
 
-# 면적 팝업 없이 가격순 조회 후 DOM에서 30평대만 추려낼 단지
-NO_POPUP_AREA_COMPLEXES = {
+# 가격순 버튼 클릭을 생략할 단지 (표시명 기준)
+NO_PRICE_SORT_COMPLEXES = {
     "서리풀e편한세상",
 }
 
-# 특정 면적(공급㎡ 또는 세대수 키워드)이 고정된 단지
+# 면적 팝업 없이 조회 후 DOM에서 필터링할 단지 (표시명 기준)
+NO_POPUP_AREA_COMPLEXES = {
+    "목센아",
+    "서리풀e편한세상",
+}
+
+# 특정 면적(공급㎡ 또는 세대수 키워드)이 고정된 단지 (표시명 기준)
 COMPLEX_AREA_KEYWORDS = {
     "잠실트리지움": ("110", "2402"),
     "잠실레이크팰리스": ("114", "1012"),
 }
 
 DEFAULT_30PY_SUPPLY_SQM = {
+    "목센아": 110.0,
     "잠실트리지움": 110.0,
     "잠실레이크팰리스": 114.8,
     "방배현대1차": 109.0,
@@ -84,8 +92,18 @@ def parse_price_to_won(price_str: str) -> int:
     return val
 
 
-def is_target_30pyeong_listing(supply_sqm: float, exclusive_sqm: float) -> bool:
-    """공급 30평대(100~129㎡) 또는 전용 84㎡대(80~89㎡)인지 확인합니다."""
+def is_target_listing(supply_sqm: float, exclusive_sqm: float, display_name: str = "") -> bool:
+    """
+    목센아는 33평대(공급 109~111㎡, <112.0 / 또는 공급 누락 시 전용 84~86㎡ 미만)만 필터링합니다.
+    그 외 단지는 공급 30평대(100~129㎡) 또는 전용 84㎡대(80~89㎡)를 확인합니다.
+    """
+    if display_name == "목센아":
+        if supply_sqm > 0:
+            return 109.0 <= supply_sqm < 112.0
+        if exclusive_sqm > 0:
+            return 84.0 <= exclusive_sqm < 86.0
+        return False
+
     if 100.0 <= supply_sqm < 130.0:
         return True
     if 80.0 <= exclusive_sqm < 90.0 and (supply_sqm == 0.0 or supply_sqm < 130.0):
@@ -329,12 +347,12 @@ def close_area_popup_and_verify(page, expected_keys) -> bool:
     return False
 
 
-def select_target_area_in_popup(page, complex_query: str) -> bool:
-    if complex_query in NO_POPUP_AREA_COMPLEXES:
-        print(f"       [AREA] {complex_query}: 면적 팝업 생략 -> 가격순 조회 후 DOM에서 30평대 필터링")
+def select_target_area_in_popup(page, display_name: str) -> bool:
+    if display_name in NO_POPUP_AREA_COMPLEXES:
+        print(f"       [AREA] {display_name}: 면적 팝업 생략 -> 스크롤 수집 후 조건에 맞게 필터링")
         return True
 
-    expected_keys = COMPLEX_AREA_KEYWORDS.get(complex_query, ())
+    expected_keys = COMPLEX_AREA_KEYWORDS.get(display_name, ())
     if not click_area_filter_open(page, expected_keys):
         return False
 
@@ -366,7 +384,7 @@ def select_target_area_in_popup(page, complex_query: str) -> bool:
                 target_rows.append(r)
 
     if not target_rows:
-        print(f"       [WARN] {complex_query}의 30평대 면적 항목을 찾지 못해 팝업을 닫고 전체에서 필터링합니다.")
+        print(f"       [WARN] {display_name}의 30평대 면적 항목을 찾지 못해 팝업을 닫고 전체에서 필터링합니다.")
         top_btn = find_top_area_button(page, expected_keys)
         if top_btn:
             page.mouse.click(top_btn["x"], top_btn["y"])
@@ -416,7 +434,7 @@ def click_price_sort_button(page) -> bool:
     return True
 
 
-def read_visible_dom_articles(page, fallback_query: str) -> list[dict]:
+def read_visible_dom_articles(page, display_name: str) -> list[dict]:
     raw_cards = page.evaluate("""() => {
         const cards = [];
         for (const el of document.querySelectorAll('li, a, div')) {
@@ -458,22 +476,27 @@ def read_visible_dom_articles(page, fallback_query: str) -> list[dict]:
         ex_m = re.search(r"전용\s*(\d+(?:\.\d+)?)", t)
         exclusive_sqm = float(ex_m.group(1)) if ex_m else 0.0
 
+        if not is_target_listing(supply_sqm, exclusive_sqm, display_name):
+            continue
+
         if supply_sqm == 0.0 and 80.0 <= exclusive_sqm < 90.0:
-            supply_sqm = DEFAULT_30PY_SUPPLY_SQM.get(fallback_query, 110.0)
+            supply_sqm = DEFAULT_30PY_SUPPLY_SQM.get(display_name, 110.0)
 
         supply_py = round(supply_sqm / 3.305785, 2) if supply_sqm > 0 else 0.0
         exclusive_py = round(exclusive_sqm / 3.305785, 2) if exclusive_sqm > 0 else 0.0
-
-        if not is_target_30pyeong_listing(supply_sqm, exclusive_sqm):
-            continue
 
         floor_m = re.search(r"([저고중\d]+/\d+층)", t)
         dir_m = re.search(r"([남북동서]+향)", t)
         floor_dir = " / ".join([x for x in [floor_m.group(1) if floor_m else "", dir_m.group(1) if dir_m else ""] if x])
 
+        reg_m = re.search(r"((?:20)?\d{2}[.\-/]\d{1,2}[.\-/]\d{1,2}\.?)", t)
+        if not reg_m:
+            reg_m = re.search(r"(?:확인매물|등록|확인)\s*(\d{1,2}[.\-/]\d{1,2}\.?)", t)
+        reg_date = reg_m.group(1).rstrip(".") if reg_m else ""
+
         parsed.append({
-            "query": fallback_query,
-            "complexName": fallback_query,
+            "query": display_name,
+            "complexName": display_name,
             "complexNumber": None,
             "articleNumber": "",
             "tradeType": "A1",
@@ -484,17 +507,19 @@ def read_visible_dom_articles(page, fallback_query: str) -> list[dict]:
             "supply_py": supply_py,
             "exclusive_py": exclusive_py,
             "price": price_str,
+            "regDate": reg_date,
             "_raw": t,
         })
     return parsed
 
 
-def collect_dom_articles_with_scroll(page, query: str) -> list[dict]:
+def collect_dom_articles_with_scroll(page, display_name: str) -> list[dict]:
     collected = []
     seen = set()
+    max_down_steps = 16 if display_name == "목센아" else 10
 
     def harvest(tag: str):
-        items = read_visible_dom_articles(page, query)
+        items = read_visible_dom_articles(page, display_name)
         added = 0
         for it in items:
             sig = f"{it['dongName']}|{it['price']}|{it['supply_sqm']}|{it['floor_dir']}|{it['_raw'][:45]}"
@@ -512,7 +537,7 @@ def collect_dom_articles_with_scroll(page, query: str) -> list[dict]:
 
     harvest("TOP0")
 
-    for step in range(1, 10):
+    for step in range(1, max_down_steps):
         page.evaluate("""() => {
             for (const el of document.querySelectorAll('div, section, ul')) {
                 const r = el.getBoundingClientRect();
@@ -568,7 +593,7 @@ def pick_best_candidate(cands: list[dict], query: str, dong_hint: str) -> dict |
             score += 10
         if req_phase and req_phase in txt_compact:
             score += 20
-        if any(w in txt_compact for w in ("현대", "현대홈타운", "트리지움", "레이크팰리스", "서리풀", "e편한세상", "아르떼")):
+        if any(w in txt_compact for w in ("목동센트럴", "아이파크위브", "현대", "현대홈타운", "트리지움", "레이크팰리스", "서리풀", "e편한세상", "아르떼")):
             score += 5
         scored.append((score, c))
 
@@ -582,7 +607,7 @@ def pick_best_candidate(cands: list[dict], query: str, dong_hint: str) -> dict |
     return next((c for c in cands if c["tag"] in ("button", "li")), cands[0] if cands else None)
 
 
-def collect_for_complex(page, query: str, dong_hint: str, name_tokens: list[str]) -> list[dict]:
+def collect_for_complex(page, query: str, dong_hint: str, name_tokens: list[str], display_name: str) -> list[dict]:
     click_search_area(page)
     page.keyboard.press("Control+A")
     page.keyboard.press("Backspace")
@@ -622,36 +647,20 @@ def collect_for_complex(page, query: str, dong_hint: str, name_tokens: list[str]
     if click_top_sale_summary_button(page):
         time.sleep(2.4)
 
-    click_price_sort_button(page)
-    select_target_area_in_popup(page, query)
+    if display_name in NO_PRICE_SORT_COMPLEXES:
+        print(f"       [SORT] {display_name}: 가격순 버튼 생략 -> 매매 전체 스크롤 수집 후 30평대 필터링")
+    else:
+        click_price_sort_button(page)
+
+    select_target_area_in_popup(page, display_name)
     time.sleep(1.2)
 
-    return collect_dom_articles_with_scroll(page, query)
+    return collect_dom_articles_with_scroll(page, display_name)
 
 
 def save_outputs(all_rows: list[dict]):
     with open("listings_30pyeong.json", "w", encoding="utf-8") as f:
         json.dump(all_rows, f, ensure_ascii=False, indent=2)
-
-    fieldnames = [
-        "query",
-        "complexName",
-        "complexNumber",
-        "articleNumber",
-        "tradeType",
-        "dongName",
-        "floor_dir",
-        "supply_sqm",
-        "exclusive_sqm",
-        "supply_py",
-        "exclusive_py",
-        "price",
-    ]
-    with open("listings_30pyeong.csv", "w", newline="", encoding="utf-8-sig") as f:
-        writer = csv.DictWriter(f, fieldnames=fieldnames)
-        writer.writeheader()
-        for row in all_rows:
-            writer.writerow(row)
 
 
 def run_all(playwright_browser):
@@ -680,9 +689,10 @@ def run_all(playwright_browser):
         maximize_browser_window(page)
         time.sleep(2.5)
 
-        for idx, (query, dong_hint, tokens) in enumerate(TARGET_COMPLEXES, start=1):
-            print(f"\n   [{idx}/{len(TARGET_COMPLEXES)}] Collecting 매매 (공급 30평대, 최대 {MAX_MATCHED_ARTICLES}개): {query} ({dong_hint})")
-            rows = collect_for_complex(page, query, dong_hint, tokens)
+        for idx, (query, dong_hint, tokens, display_name) in enumerate(TARGET_COMPLEXES, start=1):
+            mode_desc = "33평(109~111㎡)만" if display_name == "목센아" else "공급 30평대"
+            print(f"\n   [{idx}/{len(TARGET_COMPLEXES)}] Collecting 매매 ({mode_desc}, 최대 {MAX_MATCHED_ARTICLES}개): {display_name} / 검색어={query} ({dong_hint})")
+            rows = collect_for_complex(page, query, dong_hint, tokens, display_name)
             print(f"       -> {len(rows)} listings selected")
             for r in rows:
                 print(
@@ -694,8 +704,8 @@ def run_all(playwright_browser):
             time.sleep(1.0)
 
         save_outputs(all_filtered)
-        print(f"\n   [DONE] Total saved 매매(공급 30평대) listings: {len(all_filtered)}")
-        print("   [SAVED] listings_30pyeong.json, listings_30pyeong.csv")
+        print(f"\n   [DONE] Total saved 매매 listings: {len(all_filtered)}")
+        print("   [SAVED] listings_30pyeong.json")
 
     except Exception as e:
         print(f"   [ERR] {type(e).__name__}: {e}")

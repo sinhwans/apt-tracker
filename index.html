@@ -180,8 +180,9 @@
   </div>
 
   <script>
-    const PALETTE = ["#2563eb", "#16a34a", "#d97706", "#9333ea", "#e11d48", "#0891b2"];
+    const PALETTE = ["#0f766e", "#2563eb", "#16a34a", "#d97706", "#9333ea", "#e11d48", "#0891b2"];
     const ORDERED_QUERIES = [
+      "목센아",
       "방배현대1차",
       "방배현대홈타운2차",
       "서리풀e편한세상",
@@ -352,9 +353,12 @@
       const tabsEl = document.getElementById("complexTabs");
       tabsEl.innerHTML = "";
 
-      groupedComplexes.forEach((comp, idx) => {
+      const moksenComp = groupedComplexes.find(c => c.key === "목센아");
+      const otherComps = groupedComplexes.filter(c => c.key !== "목센아");
+
+      otherComps.forEach((comp) => {
         const btn = document.createElement("button");
-        btn.className = `tab-btn ${idx === 0 ? "active" : ""}`;
+        btn.className = "tab-btn";
         btn.textContent = `${comp.name} (${comp.items.length})`;
         btn.onclick = () => {
           document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
@@ -363,6 +367,18 @@
         };
         tabsEl.appendChild(btn);
       });
+
+      if (moksenComp) {
+        const moksenBtn = document.createElement("button");
+        moksenBtn.className = "tab-btn compare-tab active";
+        moksenBtn.textContent = `🏢 목센아 (${moksenComp.items.length})`;
+        moksenBtn.onclick = () => {
+          document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+          moksenBtn.classList.add("active");
+          selectComplex(moksenComp);
+        };
+        tabsEl.appendChild(moksenBtn);
+      }
 
       const compareBtn = document.createElement("button");
       compareBtn.className = "tab-btn compare-tab";
@@ -374,7 +390,9 @@
       };
       tabsEl.appendChild(compareBtn);
 
-      if (groupedComplexes.length > 0) {
+      if (moksenComp) {
+        selectComplex(moksenComp);
+      } else if (groupedComplexes.length > 0) {
         selectComplex(groupedComplexes[0]);
       }
     }
@@ -410,7 +428,7 @@
           <th>동</th>
           <th>층 / 향</th>
           <th>공급면적</th>
-          <th>전용면적</th>
+          <th>등록일</th>
           <th>실거래 상세</th>
         </tr>
       `;
@@ -423,7 +441,7 @@
       } else {
         comp.items.forEach((it, idx) => {
           const supplyText = it.supply_py ? `${it.supply_py}평 (${it.supply_sqm || "-"}㎡)` : `${it.supply_sqm || "-"}㎡`;
-          const exclText = it.exclusive_py ? `${it.exclusive_py}평 (${it.exclusive_sqm || "-"}㎡)` : `${it.exclusive_sqm || "-"}㎡`;
+          const regDateText = it.regDate || "-";
           const tr = document.createElement("tr");
           tr.className = "row-clickable";
           tr.onclick = () => openRealTxModal(comp.name, it);
@@ -433,7 +451,7 @@
             <td>${it.dongName ? `${it.dongName}동` : "-"}</td>
             <td>${it.floor_dir || "-"}</td>
             <td>${supplyText}</td>
-            <td>${exclText}</td>
+            <td>${regDateText}</td>
             <td><span class="tx-chip">실거래 ${txList.length}건</span></td>
           `;
           tbody.appendChild(tr);
