@@ -29,6 +29,15 @@ COMPLEX_AREA_KEYWORDS = {
     "잠실레이크팰리스": ("114", "1012"),
 }
 
+DEFAULT_30PY_SUPPLY_SQM = {
+    "잠실트리지움": 110.0,
+    "잠실레이크팰리스": 114.8,
+    "방배현대1차": 109.0,
+    "방배현대홈타운2차": 108.0,
+    "서리풀e편한세상": 115.0,
+    "방배롯데캐슬아르떼": 115.0,
+}
+
 MAX_MATCHED_ARTICLES = 20
 
 
@@ -155,8 +164,8 @@ def find_top_area_button(page, expected_keys=()) -> dict | None:
         for (const el of document.querySelectorAll('button, a, div, span')) {
             const r = el.getBoundingClientRect();
             if (r.width <= 0 || r.height <= 0) continue;
-            if (r.x < 80 || r.x > 850 || r.y < 180 || r.y > 500) continue;
-            if (r.width < 24 || r.width > 280 || r.height < 16 || r.height > 90) continue;
+            if (r.x < 80 || r.x > 650 || r.y < 180 || r.y > 265) continue;
+            if (r.width < 24 || r.width > 240 || r.height < 16 || r.height > 65) continue;
             const txt = (el.innerText || '').trim().replace(/\\s+/g, ' ');
             const norm = txt.replace(/,/g, '');
             const matchedKey = keys.some(k => norm.includes(k));
@@ -423,10 +432,14 @@ def read_visible_dom_articles(page, fallback_query: str) -> list[dict]:
 
         sqm_m = re.search(r"(\d+(?:\.\d+)?)\s*㎡", t)
         supply_sqm = float(sqm_m.group(1)) if sqm_m else 0.0
-        supply_py = round(supply_sqm / 3.305785, 2) if supply_sqm > 0 else 0.0
 
         ex_m = re.search(r"전용\s*(\d+(?:\.\d+)?)", t)
         exclusive_sqm = float(ex_m.group(1)) if ex_m else 0.0
+
+        if supply_sqm == 0.0 and 80.0 <= exclusive_sqm < 90.0:
+            supply_sqm = DEFAULT_30PY_SUPPLY_SQM.get(fallback_query, 110.0)
+
+        supply_py = round(supply_sqm / 3.305785, 2) if supply_sqm > 0 else 0.0
         exclusive_py = round(exclusive_sqm / 3.305785, 2) if exclusive_sqm > 0 else 0.0
 
         if not is_target_30pyeong_listing(supply_sqm, exclusive_sqm):
