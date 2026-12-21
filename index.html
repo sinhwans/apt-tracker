@@ -19,7 +19,9 @@
     .container { max-width: 1120px; margin: 0 auto; }
     header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 10px; }
     h1 { font-size: 1.35rem; font-weight: 700; }
+    .badge-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .update-badge { background: #e0e7ff; color: var(--primary); padding: 6px 12px; border-radius: 20px; font-size: 0.82rem; font-weight: 600; }
+    .date-badge { background: #f1f5f9; color: #334155; padding: 6px 12px; border-radius: 20px; font-size: 0.82rem; font-weight: 600; border: 1px solid var(--border); }
 
     .tabs {
       display: grid;
@@ -115,7 +117,10 @@
   <div class="container">
     <header>
       <h1>관심 아파트 공급 30평대 매매 트래커</h1>
-      <div class="update-badge" id="lastUpdated">데이터 대기 중</div>
+      <div class="badge-group">
+        <div class="update-badge" id="lastUpdated">데이터 대기 중</div>
+        <div class="date-badge" id="updatedDate">업데이트 -</div>
+      </div>
     </header>
 
     <div class="tabs" id="complexTabs"></div>
@@ -363,11 +368,18 @@
       });
     }
 
-    function initApp(rawList, txData) {
+    function initApp(rawList, txData, metaData) {
       realTxMap = (txData && typeof txData === "object") ? txData : {};
       groupedComplexes = normalizeRawListings(rawList);
       const totalItems = groupedComplexes.reduce((acc, c) => acc + c.items.length, 0);
       document.getElementById("lastUpdated").textContent = `공급 30평대 매매 총 ${totalItems}건`;
+
+      const updatedDateEl = document.getElementById("updatedDate");
+      if (metaData && metaData.updated_at) {
+        updatedDateEl.textContent = `최종 업데이트 ${metaData.updated_at}`;
+      } else {
+        updatedDateEl.textContent = "최종 업데이트 -";
+      }
 
       const tabsEl = document.getElementById("complexTabs");
       tabsEl.innerHTML = "";
@@ -595,10 +607,11 @@
 
     Promise.all([
       fetch("./listings_30pyeong.json", { cache: "no-store" }).then(r => r.ok ? r.json() : []),
-      fetch("./real_transactions.json", { cache: "no-store" }).then(r => r.ok ? r.json() : {})
+      fetch("./real_transactions.json", { cache: "no-store" }).then(r => r.ok ? r.json() : {}),
+      fetch("./meta.json", { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null)
     ])
-      .then(([listingsData, txData]) => initApp(listingsData, txData))
-      .catch(() => initApp([], {}));
+      .then(([listingsData, txData, metaData]) => initApp(listingsData, txData, metaData))
+      .catch(() => initApp([], {}, null));
   </script>
 </body>
 </html>

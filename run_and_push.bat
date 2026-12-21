@@ -39,7 +39,8 @@ echo.
 echo ==================================================
 echo [3/3] JSON 결과 파일 GitHub 일괄 업로드
 echo ==================================================
-git add listings_30pyeong.json real_transactions.json
+powershell -NoProfile -Command "$d = Get-Date -Format 'yyyy-MM-dd'; ('{\"updated_at\":\"' + $d + '\"}') | Set-Content -Path 'meta.json' -Encoding UTF8"
+git add listings_30pyeong.json real_transactions.json meta.json
 git commit -m "Update 30pyeong listings and real transactions (%date%)"
 git push
 
